@@ -21,6 +21,7 @@
     var st=document.createElement('style');
     st.textContent='.co-chip{position:fixed;left:12px;bottom:12px;z-index:50;background:#0d3a63;color:#fff;border-radius:999px;padding:8px 14px;font:700 .85rem system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;gap:10px;align-items:center}.co-chip button{background:none;border:0;color:#f1dd7a;font:inherit;cursor:pointer;text-decoration:underline;padding:0}'+
       '.co-link{display:inline-block;margin-top:10px;background:none;border:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:6px 0}'+
+      '.co-pie{display:block;margin:18px auto 6px;opacity:1;text-decoration:none;background:#f1dd7a;color:#0d3a63;font-weight:800;font-size:1rem;border-radius:999px;padding:12px 22px;min-height:48px}'+
       '.co-dlg{position:fixed;inset:0;z-index:2147483200;background:rgba(7,31,56,.6);display:none;align-items:center;justify-content:center;padding:14px}.co-dlg.open{display:flex}'+
       '.co-box{background:#fff;color:#1b2a3a;border-radius:20px;max-width:420px;width:100%;padding:22px 20px}.co-box h3{margin:0 0 4px;font-family:var(--f-display);font-size:1.45rem;color:#0d3a63}.co-box p{margin:0 0 12px;color:#5a6b7d;line-height:1.45}'+
       '.co-box label{display:block;font-weight:700;margin:10px 0 4px}.co-box input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #c9d3de;border-radius:12px;padding:0 12px;font-size:1rem}'+
@@ -71,7 +72,7 @@
         var c=el('div','co-chip');c.appendChild(el('span','',si?'Coordinador':'Cuenta sin habilitar'));
         var s=el('button','','Salir');s.type='button';s.onclick=function(){A.salir();location.reload()};c.appendChild(s);document.body.appendChild(c)});
     }else{
-      if(pie){var b=el('button','co-link','Acceso de coordinadores');b.type='button';b.onclick=function(){abrir('entrar',b)};pie.appendChild(b)}
+      if(pie){var b=el('button','co-link co-pie','🔑 Acceso de coordinadores');b.type='button';b.onclick=function(){abrir('entrar',b)};pie.appendChild(b)}
       var g=document.getElementById('gate');if(g){var b2=el('button','co-link','Soy coordinador: entrar');b2.type='button';b2.style.display='block';b2.onclick=function(){abrir('entrar',b2)};g.appendChild(b2)}
     }
     if(window.__lujanTipo==='recovery')abrir('nueva');
