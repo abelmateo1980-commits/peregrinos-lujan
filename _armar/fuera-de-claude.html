@@ -83,6 +83,7 @@
   }
 
   function listo(){
+    document.querySelectorAll('#coordArea *').forEach(function(n){if(n.children.length===0&&/Editores de esta página/.test(n.textContent))n.textContent=n.textContent.replace('los Editores de esta página','los coordinadores')});
     var wa=document.querySelector('.app-wa');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Peregrinos a Luján — Dios es mi camino: '+DIR);
     var cp=document.querySelector('.app-cp');if(cp){cp.onclick=function(){var ok=false;try{navigator.clipboard.writeText(DIR);ok=true}catch(x){}cp.textContent=ok?'¡Copiado!':DIR}}
     document.querySelectorAll('.app-box p').forEach(function(p){if(/dibujo del ícono/.test(p.textContent))p.textContent='Queda con el logo de Peregrinos a Luján y se abre a pantalla completa, también sin señal.'});
