@@ -67,14 +67,17 @@
       ok.disabled=false};
 
     var pie=document.querySelector('footer .wrap')||document.querySelector('footer');
+    function botones(){
+      var entrarDeNuevo=function(origen){if(A.sesion())A.salir();abrir('entrar',origen)};
+      if(pie){var b=el('button','co-link co-pie','🔑 Acceso de coordinadores');b.type='button';b.onclick=function(){entrarDeNuevo(b)};pie.appendChild(b)}
+      var g=document.getElementById('gate');if(g){var b2=el('button','co-link','Soy coordinador: entrar');b2.type='button';b2.style.display='block';b2.onclick=function(){entrarDeNuevo(b2)};g.appendChild(b2)}
+    }
     if(A.sesion()){
       A.esCoordinador().then(function(si){
         var c=el('div','co-chip');c.appendChild(el('span','',si?'Coordinador':'Cuenta sin habilitar'));
-        var s=el('button','','Salir');s.type='button';s.onclick=function(){A.salir();location.reload()};c.appendChild(s);document.body.appendChild(c)});
-    }else{
-      if(pie){var b=el('button','co-link co-pie','🔑 Acceso de coordinadores');b.type='button';b.onclick=function(){abrir('entrar',b)};pie.appendChild(b)}
-      var g=document.getElementById('gate');if(g){var b2=el('button','co-link','Soy coordinador: entrar');b2.type='button';b2.style.display='block';b2.onclick=function(){abrir('entrar',b2)};g.appendChild(b2)}
-    }
+        var s=el('button','','Salir');s.type='button';s.onclick=function(){A.salir();location.reload()};c.appendChild(s);document.body.appendChild(c);
+        if(!si)botones()}).catch(botones);
+    }else botones();
     if(window.__lujanTipo==='recovery')abrir('nueva');
   }
 
