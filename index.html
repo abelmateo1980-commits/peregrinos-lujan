@@ -3932,7 +3932,7 @@ body.pg-sub main>section:first-of-type,body.pg-sub main>section{scroll-margin-to
 </script>
 <script>
 (function(){
-  if(/github\.io$/.test(location.hostname))return;
+  if(/github\.io$|peregrinosalujan\.com\.ar$|^localhost$|^127\.|^$/.test(location.hostname))return;
   var N='https://www.peregrinosalujan.com.ar/';
   var s=document.createElement('style');
   s.textContent='.mud-bar{position:fixed;left:0;right:0;top:0;z-index:99999;background:#f1dd7a;color:#0d3a63;font:600 15px/1.35 system-ui,sans-serif;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.25);text-align:center}.mud-bar a{background:#0f5592;color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:800;white-space:nowrap}body{padding-top:64px}.site-head{top:64px!important}@media(max-width:600px){body{padding-top:104px}.site-head{top:104px!important}}';
@@ -4050,6 +4050,7 @@ body.pg-sub main>section:first-of-type,body.pg-sub main>section{scroll-margin-to
   }
 
   function listo(){
+    document.querySelectorAll('.mud-bar').forEach(function(b){b.remove()});document.body.style.paddingTop='';
     document.querySelectorAll('#coordArea *').forEach(function(n){if(n.children.length===0&&/Editores de esta página/.test(n.textContent))n.textContent=n.textContent.replace('los Editores de esta página','los coordinadores')});
     var wa=document.querySelector('.app-wa');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Peregrinos a Luján — Dios es mi camino: '+DIR);
     var cp=document.querySelector('.app-cp');if(cp){cp.onclick=function(){var ok=false;try{navigator.clipboard.writeText(DIR);ok=true}catch(x){}cp.textContent=ok?'¡Copiado!':DIR}}
