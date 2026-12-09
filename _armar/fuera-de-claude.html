@@ -1,0 +1,41 @@
+
+<!-- ===== Sitio propio (fuera de Claude): app instalable, sin conexión y partes con datos ===== -->
+<script>
+(function(){
+  var DIR='https://abelmateo1980-commits.github.io/peregrinos-lujan/';
+  var CLAUDE='https://claude.ai/artifact/Kj81iGHqNGQArtAYq5rD4n';
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+
+  /* Instalar como app: en Android/computadora usa el aviso del navegador; en iPhone, los pasos */
+  var aviso=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
+  var instalada=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.app-btn');if(!b)return;
+    if(aviso){e.stopImmediatePropagation();e.preventDefault();aviso.prompt();aviso.userChoice.finally(function(){aviso=null})}
+  },true);
+
+  function listo(){
+    /* La dirección para compartir es la propia */
+    var wa=document.querySelector('.app-wa');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Peregrinos a Luján — Dios es mi camino: '+DIR);
+    var cp=document.querySelector('.app-cp');if(cp){cp.onclick=function(){var ok=false;try{navigator.clipboard.writeText(DIR);ok=true}catch(x){}cp.textContent=ok?'¡Copiado!':DIR}}
+    document.querySelectorAll('.app-box p').forEach(function(p){if(/dibujo del ícono/.test(p.textContent))p.textContent='Queda con el logo de Peregrinos a Luján y se abre a pantalla completa, también sin señal.'});
+    document.querySelectorAll('.app-btn').forEach(function(b){b.textContent='Instalar en el celular'});
+    if(instalada)document.querySelectorAll('.app-cta').forEach(function(c){c.style.display='none'});
+
+    /* Las partes que guardan datos siguen, por ahora, en la versión de Claude */
+    if(!window.claude){
+      var st=document.createElement('style');
+      st.textContent='.fc-nota{max-width:760px;margin:0 auto 18px;padding:14px 18px;border-radius:14px;background:#fff7d6;border:1px solid #e5d38a;color:#3b3212;line-height:1.5}.fc-nota a{color:#0d3a63;font-weight:800}';
+      document.head.appendChild(st);
+      [['inscripcion','Para inscribirte'],['biblioteca','Para ver y cargar los libros'],['fotos','Para ver y subir las fotos de la comunidad']].forEach(function(x){
+        var s=document.getElementById(x[0]);if(!s)return;
+        var n=document.createElement('div');n.className='fc-nota';
+        n.innerHTML=x[1]+', por ahora entrá a <a target="_blank" rel="noopener" href="'+CLAUDE+'#'+x[0]+'">la versión con registro</a>. Estamos pasando esta parte a la página nueva.';
+        var w=s.querySelector('.wrap')||s;w.insertBefore(n,w.firstChild);
+      });
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(listo,0)});else setTimeout(listo,0);
+})();
+</script>
