@@ -30,7 +30,8 @@ if ($html.Contains('/_blob/''+') -and $html -match "[^|]'/_blob/'\+") { throw 'Q
 $html = $html.Replace('Las postas se ven al abrir la página con una cuenta de Claude.', 'Todavía no hay postas cargadas.')
 $html = $html.Replace('Las fotos se ven al abrir esta página con una cuenta de Claude.', 'Todavía no hay fotos cargadas.')
 $html = $html.Replace('El dibujo del ícono lo pone el teléfono (puede verse el de Claude o una letra); lo importante es el nombre.', 'Queda con el logo de Peregrinos a Luján y se abre a pantalla completa, también sin señal.')
-$html = $html.Replace('https://claude.ai/artifact/Kj81iGHqNGQArtAYq5rD4n', 'https://abelmateo1980-commits.github.io/peregrinos-lujan/')
+$html = $html.Replace('https://claude.ai/artifact/Kj81iGHqNGQArtAYq5rD4n', 'https://www.peregrinosalujan.com.ar/')
+$html = $html.Replace('https://abelmateo1980-commits.github.io/peregrinos-lujan/', 'https://www.peregrinosalujan.com.ar/')
 
 $tail = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'fuera-de-claude.html'), $utf8)
 $i = $html.LastIndexOf('</body>')

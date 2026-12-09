@@ -2,7 +2,7 @@
 <!-- ===== Sitio propio: app instalable, sin conexión y acceso de coordinadores ===== -->
 <script>
 (function(){
-  var DIR='https://abelmateo1980-commits.github.io/peregrinos-lujan/';
+  var DIR='https://www.peregrinosalujan.com.ar/';
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 
   /* Instalar como app: en Android/computadora usa el aviso del navegador; en iPhone, los pasos */
@@ -87,7 +87,7 @@
     var wa=document.querySelector('.app-wa');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Peregrinos a Luján — Dios es mi camino: '+DIR);
     var cp=document.querySelector('.app-cp');if(cp){cp.onclick=function(){var ok=false;try{navigator.clipboard.writeText(DIR);ok=true}catch(x){}cp.textContent=ok?'¡Copiado!':DIR}}
     document.querySelectorAll('.app-box p').forEach(function(p){if(/dibujo del ícono/.test(p.textContent))p.textContent='Queda con el logo de Peregrinos a Luján y se abre a pantalla completa, también sin señal.'});
-    document.querySelectorAll('.app-box a[href*="github.io"]').forEach(function(a){a.replaceWith(el('b','','esta página'))});
+    document.querySelectorAll('.app-box a[href*="peregrinosalujan.com.ar"]').forEach(function(a){a.replaceWith(el('b','','esta página'))});
     document.querySelectorAll('.app-btn').forEach(function(b){b.textContent='Instalar en el celular'});
     if(instalada)document.querySelectorAll('.app-cta').forEach(function(c){c.style.display='none'});
     accesoCoordinadores();
