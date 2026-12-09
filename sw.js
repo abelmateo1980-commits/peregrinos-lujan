@@ -1,6 +1,6 @@
-/* Peregrinos a Luján: abre sin conexión. Primero intenta la red (para tener siempre
-   la meditación del día al día) y, si no hay señal, usa la última copia guardada. */
-const CACHE = 'lujan-v1';
+﻿/* Peregrinos a LujÃ¡n: abre sin conexiÃ³n. Primero intenta la red (para tener siempre
+   la meditaciÃ³n del dÃ­a al dÃ­a) y, si no hay seÃ±al, usa la Ãºltima copia guardada. */
+const CACHE = 'lujan-v2';
 const BASE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/apple-touch-icon.png', 'mapa-base.json', 'recorrido-chacabuco-lujan.gpx',
   'img/asuncion.jpg', 'img/castilla.jpg', 'img/jauregui.jpg', 'img/rawson.jpg', 'img/rivas.jpg'];

@@ -1,40 +1,90 @@
 
-<!-- ===== Sitio propio (fuera de Claude): app instalable, sin conexión y partes con datos ===== -->
+<!-- ===== Sitio propio: app instalable, sin conexión y acceso de coordinadores ===== -->
 <script>
 (function(){
   var DIR='https://abelmateo1980-commits.github.io/peregrinos-lujan/';
-  var CLAUDE='https://claude.ai/artifact/Kj81iGHqNGQArtAYq5rD4n';
   if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 
   /* Instalar como app: en Android/computadora usa el aviso del navegador; en iPhone, los pasos */
   var aviso=null;
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();aviso=e});
-  var instalada=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  var instalada=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('.app-btn');if(!b)return;
     if(aviso){e.stopImmediatePropagation();e.preventDefault();aviso.prompt();aviso.userChoice.finally(function(){aviso=null})}
   },true);
 
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+  function accesoCoordinadores(){
+    var A=window.lujanAuth;if(!A)return;
+    var st=document.createElement('style');
+    st.textContent='.co-chip{position:fixed;left:12px;bottom:12px;z-index:50;background:#0d3a63;color:#fff;border-radius:999px;padding:8px 14px;font:700 .85rem system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;gap:10px;align-items:center}.co-chip button{background:none;border:0;color:#f1dd7a;font:inherit;cursor:pointer;text-decoration:underline;padding:0}'+
+      '.co-link{display:inline-block;margin-top:10px;background:none;border:0;color:inherit;opacity:.8;text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:6px 0}'+
+      '.co-dlg{position:fixed;inset:0;z-index:2147483200;background:rgba(7,31,56,.6);display:none;align-items:center;justify-content:center;padding:14px}.co-dlg.open{display:flex}'+
+      '.co-box{background:#fff;color:#1b2a3a;border-radius:20px;max-width:420px;width:100%;padding:22px 20px}.co-box h3{margin:0 0 4px;font-family:var(--f-display);font-size:1.45rem;color:#0d3a63}.co-box p{margin:0 0 12px;color:#5a6b7d;line-height:1.45}'+
+      '.co-box label{display:block;font-weight:700;margin:10px 0 4px}.co-box input{width:100%;box-sizing:border-box;min-height:46px;border:1px solid #c9d3de;border-radius:12px;padding:0 12px;font-size:1rem}'+
+      '.co-row{display:flex;gap:10px;margin-top:16px}.co-row button{flex:1;min-height:48px;border-radius:999px;font-weight:800;cursor:pointer;font-size:1rem}.co-ok{background:#0d3a63;color:#fff;border:0}.co-no{background:#fff;color:#0d3a63;border:2px solid #0d3a63}'+
+      '.co-alt{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}.co-alt button{background:none;border:0;color:#0d3a63;text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:4px 0}'+
+      '.co-msg{margin-top:10px;font-size:.92rem;line-height:1.4}.co-msg.err{color:#b3261e}.co-msg.ok{color:#1d6b35}';
+    document.head.appendChild(st);
+
+    var d=el('div','co-dlg');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Acceso de coordinadores');
+    d.innerHTML='<form class="co-box" novalidate><h3>Coordinadores</h3><p class="co-sub"></p>'+
+      '<label for="coMail">Correo</label><input id="coMail" type="email" autocomplete="username" required>'+
+      '<div class="co-pw"><label for="coPw">Contraseña</label><input id="coPw" type="password" autocomplete="current-password" minlength="8" required></div>'+
+      '<div class="co-msg" role="status"></div><div class="co-row"><button type="button" class="co-no">Cancelar</button><button type="submit" class="co-ok">Entrar</button></div>'+
+      '<div class="co-alt"><button type="button" class="co-crear">Crear mi cuenta</button><button type="button" class="co-olv">Olvidé la contraseña</button></div></form>';
+    document.body.appendChild(d);
+    var f=d.querySelector('form'),msg=d.querySelector('.co-msg'),mail=d.querySelector('#coMail'),pw=d.querySelector('#coPw'),ok=d.querySelector('.co-ok'),modo='entrar',quien=null;
+    var T={entrar:['Coordinadores','Entrá para cargar inscripciones, fotos, libros y testimonios.','Entrar'],
+      crear:['Crear cuenta de coordinador','Usá tu correo. Te llega un mail para confirmarlo; después Abel te habilita como coordinador.','Crear cuenta'],
+      olvide:['Recuperar contraseña','Te mandamos un mail con un enlace para poner una contraseña nueva.','Mandarme el mail'],
+      nueva:['Nueva contraseña','Elegí una contraseña de al menos 8 caracteres.','Guardar contraseña']};
+    function poner(m){modo=m;msg.textContent='';msg.className='co-msg';
+      d.querySelector('h3').textContent=T[m][0];d.querySelector('.co-sub').textContent=T[m][1];ok.textContent=T[m][2];
+      d.querySelector('.co-pw').style.display=m==='olvide'?'none':'';
+      mail.style.display=m==='nueva'?'none':'';d.querySelector('label[for=coMail]').style.display=m==='nueva'?'none':'';
+      pw.autocomplete=m==='entrar'?'current-password':'new-password';
+      d.querySelector('.co-alt').style.display=m==='nueva'?'none':''}
+    function abrir(m,b){quien=b||null;poner(m||'entrar');d.classList.add('open');(m==='nueva'?pw:mail).focus()}
+    function cerrar(){d.classList.remove('open');if(quien)quien.focus()}
+    d.querySelector('.co-no').onclick=cerrar;d.addEventListener('click',function(e){if(e.target===d)cerrar()});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('open'))cerrar()});
+    d.querySelector('.co-crear').onclick=function(){poner('crear')};d.querySelector('.co-olv').onclick=function(){poner('olvide')};
+    f.onsubmit=async function(e){e.preventDefault();msg.className='co-msg';msg.textContent='';
+      var m=mail.value.trim().toLowerCase(),p=pw.value;
+      if(modo!=='nueva'&&!/^\S+@\S+\.\S+$/.test(m)){msg.className='co-msg err';msg.textContent='Revisá el correo.';mail.focus();return}
+      if(modo!=='olvide'&&p.length<8){msg.className='co-msg err';msg.textContent='La contraseña tiene que tener al menos 8 caracteres.';pw.focus();return}
+      ok.disabled=true;
+      try{
+        if(modo==='entrar'){await A.entrar(m,p);location.reload();return}
+        if(modo==='crear'){var ya=await A.crear(m,p);msg.className='co-msg ok';msg.textContent=ya?'Cuenta creada. Pedile a Abel que te habilite como coordinador.':'Listo. Revisá tu correo y tocá el enlace para confirmar la cuenta. Después pedile a Abel que te habilite.'}
+        if(modo==='olvide'){await A.recuperar(m);msg.className='co-msg ok';msg.textContent='Si el correo está registrado, te llega un mail en unos minutos.'}
+        if(modo==='nueva'){await A.nuevaClave(p);msg.className='co-msg ok';msg.textContent='Contraseña guardada.';setTimeout(function(){location.reload()},900)}
+      }catch(x){msg.className='co-msg err';msg.textContent=/invalid login|invalid_grant|credentials/i.test(x.message)?'Correo o contraseña incorrectos.':/confirm/i.test(x.message)?'Primero confirmá tu correo con el enlace que te llegó.':(x.message||'No se pudo. Probá de nuevo.')}
+      ok.disabled=false};
+
+    var pie=document.querySelector('footer .wrap')||document.querySelector('footer');
+    if(A.sesion()){
+      A.esCoordinador().then(function(si){
+        var c=el('div','co-chip');c.appendChild(el('span','',si?'Coordinador':'Cuenta sin habilitar'));
+        var s=el('button','','Salir');s.type='button';s.onclick=function(){A.salir();location.reload()};c.appendChild(s);document.body.appendChild(c)});
+    }else{
+      if(pie){var b=el('button','co-link','Acceso de coordinadores');b.type='button';b.onclick=function(){abrir('entrar',b)};pie.appendChild(b)}
+      var g=document.getElementById('gate');if(g){var b2=el('button','co-link','Soy coordinador: entrar');b2.type='button';b2.style.display='block';b2.onclick=function(){abrir('entrar',b2)};g.appendChild(b2)}
+    }
+    if(window.__lujanTipo==='recovery')abrir('nueva');
+  }
+
   function listo(){
-    /* La dirección para compartir es la propia */
     var wa=document.querySelector('.app-wa');if(wa)wa.href='https://wa.me/?text='+encodeURIComponent('Peregrinos a Luján — Dios es mi camino: '+DIR);
     var cp=document.querySelector('.app-cp');if(cp){cp.onclick=function(){var ok=false;try{navigator.clipboard.writeText(DIR);ok=true}catch(x){}cp.textContent=ok?'¡Copiado!':DIR}}
     document.querySelectorAll('.app-box p').forEach(function(p){if(/dibujo del ícono/.test(p.textContent))p.textContent='Queda con el logo de Peregrinos a Luján y se abre a pantalla completa, también sin señal.'});
+    document.querySelectorAll('.app-box a[href*="github.io"]').forEach(function(a){a.replaceWith(el('b','','esta página'))});
     document.querySelectorAll('.app-btn').forEach(function(b){b.textContent='Instalar en el celular'});
     if(instalada)document.querySelectorAll('.app-cta').forEach(function(c){c.style.display='none'});
-
-    /* Las partes que guardan datos siguen, por ahora, en la versión de Claude */
-    if(!window.claude){
-      var st=document.createElement('style');
-      st.textContent='.fc-nota{max-width:760px;margin:0 auto 18px;padding:14px 18px;border-radius:14px;background:#fff7d6;border:1px solid #e5d38a;color:#3b3212;line-height:1.5}.fc-nota a{color:#0d3a63;font-weight:800}';
-      document.head.appendChild(st);
-      [['inscripcion','Para inscribirte'],['biblioteca','Para ver y cargar los libros'],['fotos','Para ver y subir las fotos de la comunidad']].forEach(function(x){
-        var s=document.getElementById(x[0]);if(!s)return;
-        var n=document.createElement('div');n.className='fc-nota';
-        n.innerHTML=x[1]+', por ahora entrá a <a target="_blank" rel="noopener" href="'+CLAUDE+'#'+x[0]+'">la versión con registro</a>. Estamos pasando esta parte a la página nueva.';
-        var w=s.querySelector('.wrap')||s;w.insertBefore(n,w.firstChild);
-      });
-    }
+    accesoCoordinadores();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(listo,0)});else setTimeout(listo,0);
 })();
