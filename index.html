@@ -3999,6 +3999,7 @@ body.pg-sub main>section:first-of-type,body.pg-sub main>section{scroll-margin-to
     function botones(){
       var entrarDeNuevo=function(origen){if(A.sesion())A.salir();abrir('entrar',origen)};
       if(pie){var b=el('button','co-link co-pie','🔑 Acceso de coordinadores');b.type='button';b.onclick=function(){entrarDeNuevo(b)};pie.appendChild(b)}
+      var nav=document.getElementById('siteNav');if(nav){var n=el('a','co-nav','🔑 Coordinadores');n.href='#';n.onclick=function(e){e.preventDefault();var mb=document.getElementById('menuBtn');if(mb&&mb.getAttribute('aria-expanded')==='true')mb.click();entrarDeNuevo(n)};nav.appendChild(n)}
       var g=document.getElementById('gate');if(g){var b2=el('button','co-link','Soy coordinador: entrar');b2.type='button';b2.style.display='block';b2.onclick=function(){entrarDeNuevo(b2)};g.appendChild(b2)}
     }
     if(A.sesion()){
