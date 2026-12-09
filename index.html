@@ -1139,9 +1139,12 @@ window.LUJAN_ESTADO='cerrada';
     vsel.onchange=()=>{vozSel=voces.find(v=>v.name===vsel.value)||vozSel;try{localStorage.setItem('rosVoz',vsel.value)}catch(e){}renderFull()};
     let tok=0,pausa=false,timer=null;
     function seguir(my){timer=setTimeout(()=>{if(my===tok&&voz&&!pausa&&cur<S.length-1)mover(1)},900)}
-    function hablar(t){tok++;const my=tok;clearTimeout(timer);try{speechSynthesis.cancel();if(!voz||pausa||!t)return;
+    function hablar(t){tok++;const my=tok;clearTimeout(timer);try{const ss=speechSynthesis;const ocupado=ss.speaking||ss.pending;if(ocupado)ss.cancel();if(!voz||pausa||!t)return;
       const frases=String(t).replace(/\s*\n+\s*/g,'. ').split(/(?<=[.;:!?»])\s+/).map(x=>x.trim()).filter(Boolean);
-      frases.forEach(f=>{const u=new SpeechSynthesisUtterance(f);if(vozSel){u.voice=vozSel;u.lang=vozSel.lang}else u.lang='es-AR';u.rate=.88;u.pitch=1;if(f===frases[frases.length-1]){u.onend=()=>{if(my===tok)seguir(my)};u.onerror=u.onend}speechSynthesis.speak(u)})}catch(e){}}
+      const us=frases.map((f,i)=>{const u=new SpeechSynthesisUtterance(f);if(vozSel){u.voice=vozSel;u.lang=vozSel.lang}else u.lang='es-ES';u.rate=.88;u.pitch=1;u.volume=1;if(i===frases.length-1){u.onend=()=>{if(my===tok)seguir(my)};u.onerror=u.onend}return u});
+      const decir=()=>{if(my!==tok)return;us.forEach(u=>ss.speak(u));try{ss.resume()}catch(e){}};
+      if(ocupado)setTimeout(decir,150);else decir();
+      setTimeout(()=>{if(my===tok&&voz&&!pausa&&!ss.speaking&&!ss.pending){const h=q('.rf-hint');if(h)h.textContent='¿No se escucha? Subí el volumen del celular. En iPhone, sacá el modo silencio (la llave del costado).'}},3500)}catch(e){}}
     function renderFull(back){
       const s=S[cur],total=S.length-1,fin=cur>=total;
       q('.rf-c').textContent=fin?'Rosario completo':'Cuenta '+(cur+1)+' de '+total;
@@ -1171,7 +1174,7 @@ window.LUJAN_ESTADO='cerrada';
     function togglePausa(){pausa=!pausa;if(pausa){tok++;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}ui()}else{ui();renderFull()}}
     pb.onclick=togglePausa;
     q('.rf-main').addEventListener('click',e=>{if(voz&&!pausa){e.stopImmediatePropagation();togglePausa()}},true);
-    function setVoz(v){voz=v;pausa=false;q('.rf-voz').setAttribute('aria-pressed',voz);if(voz)cargarVoces();vsel.hidden=!voz||voces.length<2;ui();renderFull()}
+    function setVoz(v){voz=v;pausa=false;if(v){try{const u0=new SpeechSynthesisUtterance(' ');u0.volume=0;speechSynthesis.speak(u0)}catch(e){}}q('.rf-voz').setAttribute('aria-pressed',voz);if(voz)cargarVoces();vsel.hidden=!voz||voces.length<2;ui();renderFull()}
     q('.rf-voz').onclick=()=>setVoz(!voz);
     if('speechSynthesis' in window){const go2=document.createElement('button');go2.type='button';go2.className='rs-go rs-go2';go2.textContent='🔊 Rezar con voz (sigue solo)';go.after(go2);go2.onclick=()=>{abrir();setVoz(true)}}
     ui();
@@ -3925,6 +3928,18 @@ body.pg-sub main>section:first-of-type,body.pg-sub main>section{scroll-margin-to
   window.addEventListener('hashchange',()=>show(location.hash.slice(1),location.hash.slice(1)));
   const h0=location.hash.slice(1);
   if(!show(h0,h0))show('inicio');
+})();
+</script>
+<script>
+(function(){
+  if(/github\.io$/.test(location.hostname))return;
+  var N='https://www.peregrinosalujan.com.ar/';
+  var s=document.createElement('style');
+  s.textContent='.mud-bar{position:fixed;left:0;right:0;top:0;z-index:99999;background:#f1dd7a;color:#0d3a63;font:600 15px/1.35 system-ui,sans-serif;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.25);text-align:center}.mud-bar a{background:#0f5592;color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;font-weight:800;white-space:nowrap}body{padding-top:64px}.site-head{top:64px!important}@media(max-width:600px){body{padding-top:104px}.site-head{top:104px!important}}';
+  document.head.appendChild(s);
+  var b=document.createElement('div');b.className='mud-bar';b.setAttribute('role','alert');
+  b.innerHTML='<span>📢 <b>Esta página se mudó.</b> La versión actualizada, con fotos, inscripciones y acceso de coordinadores, está en la dirección nueva.</span><a target="_blank" rel="noopener" href="'+N+'">Ir a la página nueva →</a>';
+  document.body.insertBefore(b,document.body.firstChild);
 })();
 </script>
 
