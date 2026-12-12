@@ -50,6 +50,8 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
 .pl-tabs .pl-tnota a{display:inline;min-height:0;padding:0;border:0;color:var(--azul,#0f5592);font-weight:700;text-decoration:underline}
 /* Menú: el elegido */
 .site-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+/* Menú en la compu: «Participá» alineado con el resto */
+@media (min-width:1180px){#siteNav a.cta-gold{margin:0 0 0 8px!important;align-self:center}}
 /* Barra de abajo en el celular */
 .pl-bar{display:none}
 @media (max-width:860px){
