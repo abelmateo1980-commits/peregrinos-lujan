@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prueba de letras · Peregrinos a Luján</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Alegreya:ital,wght@0,500;0,700;1,500&family=Source+Sans+3:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Lato:wght@400;700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,600;0,700;1,500&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f6f3;color:#1b1d21;font-family:"Source Sans 3",system-ui,sans-serif}
+.top{background:#0f5592;color:#fff;padding:22px 20px;text-align:center}
+.top h1{margin:0;font-size:1.4rem}.top p{margin:6px 0 0;opacity:.9}
+.op{max-width:900px;margin:22px auto;background:#fff;border:1px solid #e3e9f0;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(15,85,146,.08)}
+.tag{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#0d3a63;color:#fff;padding:10px 18px;font:700 .95rem "Source Sans 3",sans-serif}
+.tag small{font-weight:400;opacity:.85}
+.hero{background:linear-gradient(rgba(10,30,50,.55),rgba(10,30,50,.55)),url(/img/auto/portada.jpg) center/cover;color:#fff;text-align:center;padding:38px 18px}
+.hero .t{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:0}
+.hero .l{font-style:italic;font-size:clamp(1.2rem,3vw,1.6rem);margin:12px 0 0}
+.in{padding:22px 24px 26px}
+.in h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.15;margin:0 0 10px;color:#1b1d21}
+.in h3{font-size:1.25rem;margin:18px 0 6px;color:#0f5592}
+.in p{font-size:1.08rem;line-height:1.6;margin:0 0 10px}
+.or{background:#f5f0d6;border-radius:12px;padding:12px 14px;font-style:italic}
+/* Opción 1: la actual */
+.o1 .t,.o1 h2{font-family:Gloock,serif;text-transform:uppercase}.o1 .l,.o1 h3,.o1 .or{font-family:Alegreya,serif}.o1 p{font-family:"Source Sans 3",sans-serif}
+/* Opción 2 */
+.o2 .t,.o2 h2,.o2 h3,.o2 .l,.o2 .or{font-family:"Cormorant Garamond",serif}.o2 .t,.o2 h2{font-weight:700}.o2 p{font-family:"Source Sans 3",sans-serif}.o2 .or{font-size:1.2rem}
+/* Opción 3 */
+.o3 .t,.o3 h2,.o3 h3,.o3 .l,.o3 .or{font-family:"Playfair Display",serif}.o3 p{font-family:Lato,sans-serif}
+/* Opción 4 */
+.o4 .t,.o4 h2{font-family:Cinzel,serif;letter-spacing:.04em}.o4 h3,.o4 .l,.o4 .or,.o4 p{font-family:"EB Garamond",serif}.o4 p{font-size:1.18rem}
+/* Opción 5 */
+.o5 .t,.o5 h2,.o5 h3,.o5 .l,.o5 .or{font-family:Lora,serif}.o5 p{font-family:"Nunito Sans",sans-serif}
+</style>
+</head>
+<body>
+<div class="top"><h1>Prueba de letras</h1><p>Elegí la que más te guste. Es solo una muestra: la página real no cambia hasta que decidas.</p></div>
+
+<template id="m"><div class="hero"><p class="t">Peregrinos a Luján</p><p class="l">Muchos caminos. Una misma Madre.</p></div>
+<div class="in"><h2>Peregrinaciones por tramos</h2><p>No hace falta esperar la peregrinación completa. Vamos a hacer el camino de a un tramo, de un pueblo al siguiente, en peregrinaciones intermedias con fecha.</p><h3>En Rawson, un hermano nos espera</h3><p class="or">Madre de Luján, en Rawson ponemos en tus manos a nuestro hermano. Dale tu consuelo, tu fuerza y tu paz, y que sienta que no camina solo. Amén.</p></div></template>
+
+<section class="op o1"><div class="tag">1 · La actual <small>Gloock + Alegreya + Source Sans</small></div></section>
+<section class="op o2"><div class="tag">2 · Clásica y elegante <small>Cormorant Garamond + Source Sans</small></div></section>
+<section class="op o3"><div class="tag">3 · Revista <small>Playfair Display + Lato</small></div></section>
+<section class="op o4"><div class="tag">4 · Inscripción de templo <small>Cinzel + EB Garamond</small></div></section>
+<section class="op o5"><div class="tag">5 · Cálida y muy legible <small>Lora + Nunito Sans</small></div></section>
+<script>document.querySelectorAll('.op').forEach(function(s){s.appendChild(document.getElementById('m').content.cloneNode(true))})</script>
+</body>
+</html>
