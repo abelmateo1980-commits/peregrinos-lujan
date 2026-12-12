@@ -106,6 +106,11 @@ $html = $html.Insert($i, (Leer 'intencion.html'))
 $i = $html.LastIndexOf('</body>'); if ($i -lt 0) { throw 'No encontré </body>' }
 $html = $html.Insert($i, (Leer 'capa.html'))
 
+# 8b. Etiquetas de cabecera (título, ícono, descripción, manifest) que quedaron dentro del body: pasan al head
+$m = [regex]::Match($html, '(?s)</head>(<body[^>]*>)((?:\s*(?:<title>[^<]*</title>|<(?:meta|link)\b[^>]*>))+)')
+if (-not $m.Success) { throw 'No encontré las etiquetas de cabecera después de <body>' }
+$html = $html.Remove($m.Index, $m.Length).Insert($m.Index, "`n" + $m.Groups[2].Value.Trim() + "`n</head>" + $m.Groups[1].Value + "`n")
+
 # 9. Guardar
 if ($Destino -eq 'prueba') {
   $out = Join-Path $Repo 'prueba'
