@@ -3245,7 +3245,7 @@ drawBase();
     <div class="pl-cards">
       <a class="pl-card pl-wa" href="https://chat.whatsapp.com/LYv3BI8yHFTFZQub0Imnsz" target="_blank" rel="noopener"><b>Sumate al grupo de WhatsApp</b><span>Novedades, oración y la fecha de la próxima peregrinación. Al sumarte, los demás miembros ven tu número.</span><i aria-hidden="true">→</i></a>
       <a class="pl-card" href="#fotos"><b>Fotos y peregrinaciones</b><span>El historial de nuestras peregrinaciones, con sus fotos.</span><i aria-hidden="true">→</i></a>
-      <div class="pl-card pl-card-off"><b>Compartí tu testimonio</b><span>Muy pronto vas a poder enviarlo desde acá. Lo publicamos después de revisarlo y con tu autorización.</span><em>Muy pronto</em></div>
+      <a class="pl-card" href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio"><b>Compartí tu testimonio</b><span>Mandalo por mail a la coordinación. Lo publicamos después de revisarlo y con tu autorización.</span><i aria-hidden="true">→</i></a>
       <div class="pl-card pl-card-off"><b>Comunidades que acompañan</b><span>Parroquias, capillas e instituciones que caminan con nosotros, con su autorización.</span><em>Muy pronto</em></div>
     </div>
   </div>
@@ -3281,11 +3281,12 @@ drawBase();
       <a class="pl-card" href="#inscripcion-req"><b>Quiero peregrinar</b><span>Requisitos, preparación y cómo inscribirte.</span><i aria-hidden="true">→</i></a>
       <a class="pl-card" href="#modos"><b>Voy en auto, moto o bici</b><span>Cómo peregrinar sobre ruedas, parando en cada parroquia.</span><i aria-hidden="true">→</i></a>
       <a class="pl-card" href="#palabra"><b>Quiero acompañar rezando</b><span>La Palabra del día y el Rosario, para rezar desde casa.</span><i aria-hidden="true">→</i></a>
-      <div class="pl-card pl-card-off"><b>Quiero colaborar</b><span>Ayudar con la logística o la organización.</span><em>Muy pronto</em></div>
-      <div class="pl-card pl-card-off"><b>Represento una parroquia</b><span>Coordinar el paso o una actividad en tu comunidad.</span><em>Muy pronto</em></div>
-      <div class="pl-card pl-card-off"><b>Quiero compartir mi testimonio</b><span>Contarnos tu experiencia para compartirla.</span><em>Muy pronto</em></div>
+      <a class="pl-card" href="mailto:peregrinosalujan26@gmail.com?subject=Quiero%20colaborar"><b>Quiero colaborar</b><span>Ayudar con la logística o la organización. Escribinos a la coordinación.</span><i aria-hidden="true">→</i></a>
+      <a class="pl-card" href="mailto:peregrinosalujan26@gmail.com?subject=Represento%20una%20parroquia"><b>Represento una parroquia</b><span>Coordinar el paso o una actividad en tu comunidad. Escribinos a la coordinación.</span><i aria-hidden="true">→</i></a>
+      <a class="pl-card" href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio"><b>Quiero compartir mi testimonio</b><span>Contanos tu experiencia por mail. La publicamos solo con tu autorización.</span><i aria-hidden="true">→</i></a>
       <a class="pl-card pl-wa" href="https://chat.whatsapp.com/LYv3BI8yHFTFZQub0Imnsz" target="_blank" rel="noopener"><b>Sumate al grupo de WhatsApp</b><span>Novedades, oración y la fecha de la próxima peregrinación. Al sumarte, los demás miembros ven tu número.</span><i aria-hidden="true">→</i></a>
     </div>
+    <div class="pl-box pl-contacto" style="max-width:760px;margin:26px auto 0"><h3 style="margin-top:0">Coordinación</h3><p style="margin:0"><b>Peregrinos a Luján</b><br><a href="mailto:peregrinosalujan26@gmail.com">peregrinosalujan26@gmail.com</a></p></div>
     <p class="pl-aviso" id="inscripcion-req">Todavía no hay fecha confirmada para la próxima peregrinación. Los requisitos que siguen son los de 2026, como referencia.</p>
   </div>
 </section>
@@ -4374,6 +4375,7 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
     (art.querySelector('.hist-body')||art).appendChild(box);
   });
   var ft=document.querySelector('footer.site-foot');if(ft&&!ft.querySelector('.pl-wa-foot')){var w=document.createElement('a');w.className='pl-wa-foot';w.href='https://chat.whatsapp.com/LYv3BI8yHFTFZQub0Imnsz';w.target='_blank';w.rel='noopener';w.textContent='Grupo de WhatsApp de Peregrinos a Luján';var wd=document.createElement('div');wd.style.textAlign='center';wd.appendChild(w);ft.prepend(wd)}
+  if(ft&&!ft.querySelector('.pl-foot-mail')){var fm=document.createElement('p');fm.className='pl-foot-mail';fm.style.cssText='text-align:center;margin:4px 0 12px';fm.innerHTML='Coordinación: Peregrinos a Luján · <a href="mailto:peregrinosalujan26@gmail.com" style="color:inherit;font-weight:700">peregrinosalujan26@gmail.com</a>';ft.querySelector('.pl-wa-foot').parentNode.after(fm)}
   var pq=document.querySelector('#parroquias .sec-head');
   if(pq&&!document.querySelector('.pl-herm-intro')){var q=document.createElement('p');q.className='pl-herm-intro';q.textContent='En cada parroquia y en cada localidad hay un hermano a quien acompañar y por quien rezar. Por respeto, no publicamos su nombre.';pq.appendChild(q)}
   setTimeout(pintar,0);
