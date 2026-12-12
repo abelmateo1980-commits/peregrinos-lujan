@@ -60,6 +60,7 @@ $pages = @'
     ['historia','Nuestra historia',['#historia','#fotos']],
     ['camino','El camino',['.about','#camino','#maria']],
     ['jornadas','Programa',['#jornadas']],
+    ['modos','Auto, moto o bici',['#modos']],
     ['parroquias','Parroquias',['#parroquias']],
     ['preparacion','Preparación',['#preparacion','#equipo']],
     ['intencion','Tu intención',['#intencion']],
@@ -90,6 +91,8 @@ if ($html.Length -eq $antes -or -not $html.Contains('class="pl-hero-btns"')) { t
 $html = Cambiar $html '<section class="hp-sec" id="proposito"' ((Leer 'inicio.html') + '<section class="hp-sec" id="proposito"') 'Nuestro propósito'
 $i = $html.IndexOf('<section id="fotos"'); if ($i -lt 0) { $m = [regex]::Match($html, '<section[^>]*\bid="fotos"'); $i = $m.Index; if (-not $m.Success) { throw 'No encontré la sección de fotos' } }
 $html = $html.Insert($i, (Leer 'historia.html'))
+$m = [regex]::Match($html, '<section[^>]*\bid="parroquias"'); if (-not $m.Success) { throw 'No encontré Parroquias' }
+$html = $html.Insert($m.Index, (Leer 'modos.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="inscripcion"'); if (-not $m.Success) { throw 'No encontré Inscripción' }
 $html = $html.Insert($m.Index, (Leer 'participa.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="biblioteca"'); if (-not $m.Success) { throw 'No encontré Biblioteca' }
