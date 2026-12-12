@@ -71,12 +71,12 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
 <script id="pl-capa">
 (function(){
   /* Qué página interna está a la vista: la primera parte de cada una */
-  var KEY={inicio:'.hero-full',historia:'#historia',camino:'#camino',jornadas:'#jornadas',ciclistas:'#ciclistas',parroquias:'#parroquias',preparacion:'#preparacion',intencion:'#intencion',palabra:'#palabra',rosario:'#rosario',biblioteca:'#biblioteca',comunidad:'#comunidad',inscripcion:'#participa'};
+  var KEY={inicio:'.hero-full',historia:'#historia',camino:'#camino',jornadas:'#jornadas',parroquias:'#parroquias',preparacion:'#preparacion',intencion:'#intencion',palabra:'#palabra',rosario:'#rosario',biblioteca:'#biblioteca',comunidad:'#comunidad',inscripcion:'#participa'};
   /* Las 7 secciones del menú y sus partes */
   var GRUPOS=[
     {id:'inicio',p:['inicio']},
     {id:'historia',p:['historia']},
-    {id:'camino',n:'El camino',p:['camino','jornadas','ciclistas','parroquias','preparacion'],l:['Recorrido','Programa','En bicicleta','Parroquias','Preparación'],nota:'Recorrido propuesto. Todavía no hay fecha confirmada para la próxima peregrinación. Lo que hicimos en 2026 está en <a href="#historia">Nuestra historia</a>.'},
+    {id:'camino',n:'El camino',p:['camino','jornadas','parroquias','preparacion'],l:['Recorrido','Programa','Parroquias','Preparación'],nota:'Recorrido propuesto. Todavía no hay fecha confirmada para la próxima peregrinación. Lo que hicimos en 2026 está en <a href="#historia">Nuestra historia</a>.'},
     {id:'intencion',p:['intencion']},
     {id:'palabra',n:'Camino de fe',p:['palabra','rosario','biblioteca'],l:['Palabra del día','Santo Rosario','Biblioteca']},
     {id:'comunidad',p:['comunidad']},
@@ -103,19 +103,19 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
       var cur=l.querySelector('[aria-current]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'});
     }else{tabs.hidden=true}
     document.querySelectorAll('#siteNav a,#plBar a').forEach(function(a){
-      var h=(a.getAttribute('href')||'').slice(1);if(!h)return;
+      var h=(a.getAttribute('href')||'').slice(1);if(!h){a.removeAttribute('aria-current');return}
       var q=h==='participa'?'inscripcion':h;
       if(grupo(q)===g&&g.p.indexOf(q)>=0)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     });
   }
-  var obs=new MutationObserver(function(){requestAnimationFrame(pintar)});
+  var obs=new MutationObserver(function(){setTimeout(pintar,0)});
   for(var k in KEY){var e=document.querySelector(KEY[k]);if(e)obs.observe(e,{attributes:true,attributeFilter:['class']})}
   window.addEventListener('hashchange',function(){setTimeout(pintar,30)});
   window.addEventListener('resize',function(){if(head)document.documentElement.style.setProperty('--pl-head',head.offsetHeight+'px')});
   /* La página de prueba no la indexa Google y avisa que es una prueba */
   if(/\/prueba\//.test(location.pathname)){
     var b=document.createElement('div');b.setAttribute('role','note');
-    b.style.cssText='position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:9999;background:#a3302b;color:#fff;font:700 12px/1 system-ui;padding:6px 10px;border-radius:999px;pointer-events:none;letter-spacing:.06em';
+    b.style.cssText='position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#a3302b;color:#fff;font:700 12px/1 system-ui;padding:6px 10px;border-radius:999px;pointer-events:none;letter-spacing:.06em';
     b.textContent='VERSIÓN DE PRUEBA';document.body.appendChild(b);
   }
   setTimeout(pintar,0);

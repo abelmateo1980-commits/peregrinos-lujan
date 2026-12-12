@@ -60,7 +60,6 @@ $pages = @'
     ['historia','Nuestra historia',['#historia','#fotos']],
     ['camino','El camino',['.about','#camino','#maria']],
     ['jornadas','Programa',['#jornadas']],
-    ['ciclistas','En bicicleta',['#ciclistas']],
     ['parroquias','Parroquias',['#parroquias']],
     ['preparacion','Preparación',['#preparacion','#equipo']],
     ['intencion','Tu intención',['#intencion']],
