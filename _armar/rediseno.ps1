@@ -59,6 +59,7 @@ $pages = @'
     ['inicio','Inicio',['.hero-full','#bienvenida','#tarjetas','#proxima','#proposito','#invitacion']],
     ['historia','Nuestra historia',['#historia','#fotos']],
     ['camino','El camino',['.about','#camino','#maria']],
+    ['tramos','Por tramos',['#tramos']],
     ['jornadas','Programa',['#jornadas']],
     ['modos','Auto, moto o bici',['#modos']],
     ['parroquias','Parroquias',['#parroquias']],
@@ -93,6 +94,7 @@ $i = $html.IndexOf('<section id="fotos"'); if ($i -lt 0) { $m = [regex]::Match($
 $html = $html.Insert($i, (Leer 'historia.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="parroquias"'); if (-not $m.Success) { throw 'No encontré Parroquias' }
 $html = $html.Insert($m.Index, (Leer 'modos.html'))
+$m = [regex]::Match($html, '<section[^>]*\bid="modos"'); $html = $html.Insert($m.Index, (Leer 'tramos.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="inscripcion"'); if (-not $m.Success) { throw 'No encontré Inscripción' }
 $html = $html.Insert($m.Index, (Leer 'participa.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="biblioteca"'); if (-not $m.Success) { throw 'No encontré Biblioteca' }
