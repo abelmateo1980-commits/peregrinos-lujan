@@ -57,6 +57,11 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
   .pill-fixed{display:none!important}
   .pl-hero-btns a{flex:1 1 100%}
 }
+.pl-herm{margin-top:18px;border:1px solid var(--gold-line);border-left:5px solid var(--gold-line);background:var(--surface,#fff);border-radius:14px;padding:16px 18px}
+.pl-herm h4{margin:0 0 6px;font-family:var(--f-display);font-size:1.15rem;color:var(--azul,#0f5592)}
+.pl-herm p{margin:0 0 8px;line-height:1.55}
+.pl-herm .or{margin:0}
+.pl-herm-intro{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--oro-soft,#f5f0d6);font-weight:600}
 /* Botones chicos: mínimo 44 px de alto para dedos */
 .copy-btn,.co-link,.rf-x,.rf-vsel{min-height:44px}
 </style>
@@ -118,6 +123,16 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
     b.style.cssText='position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:9999;background:#a3302b;color:#fff;font:700 12px/1 system-ui;padding:6px 10px;border-radius:999px;pointer-events:none;letter-spacing:.06em';
     b.textContent='VERSIÓN DE PRUEBA';document.body.appendChild(b);
   }
+  /* Un hermano en cada localidad: se acompaña y se reza por él, sin publicar su nombre */
+  var LOC={'h-asuncion':'Chacabuco','h-rawson':'Rawson','h-castilla':'Castilla','h-rivas':'General Rivas','h-mercedes':'Mercedes','h-jauregui':'Jáuregui','h-lujan':'Luján'};
+  Object.keys(LOC).forEach(function(id){
+    var art=document.getElementById(id);if(!art||art.querySelector('.pl-herm'))return;
+    var l=LOC[id],box=document.createElement('div');box.className='pl-herm';
+    box.innerHTML='<h4>En '+l+', un hermano nos espera</h4><p>En cada parroquia y en cada pueblo del camino hay alguien a quien acompañar y por quien rezar. Su nombre lo guarda el grupo; acá rezamos todos por él o por ella.</p><p class="or">Madre de Luján, en '+l+' ponemos en tus manos a nuestro hermano. Dale tu consuelo, tu fuerza y tu paz, y que sienta que no camina solo. Amén.</p>';
+    (art.querySelector('.hist-body')||art).appendChild(box);
+  });
+  var pq=document.querySelector('#parroquias .sec-head');
+  if(pq&&!document.querySelector('.pl-herm-intro')){var q=document.createElement('p');q.className='pl-herm-intro';q.textContent='En cada parroquia y en cada localidad hay un hermano a quien acompañar y por quien rezar. Por respeto, no publicamos su nombre.';pq.appendChild(q)}
   setTimeout(pintar,0);
 })();
 </script>
