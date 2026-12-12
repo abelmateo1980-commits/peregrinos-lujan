@@ -4332,7 +4332,7 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
   ];
   var tabs=document.getElementById('plTabs'),bar=document.getElementById('plBar');
   var head=document.getElementById('siteHead'),main=document.querySelector('main');
-  if(head&&tabs)head.after(tabs);
+  if(main&&tabs)main.prepend(tabs);
   function actual(){for(var k in KEY){var e=document.querySelector(KEY[k]);if(e&&!e.classList.contains('pg-off'))return k}return 'inicio'}
   function grupo(p){for(var i=0;i<GRUPOS.length;i++)if(GRUPOS[i].p.indexOf(p)>=0)return GRUPOS[i];return GRUPOS[0]}
   var ultimo=null;
