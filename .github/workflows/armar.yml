@@ -1,0 +1,49 @@
+# Rearma la página publicada (index.html) cada vez que cambia el original en _armar/
+# (por ejemplo, cuando la tarea diaria carga el Evangelio o el audio). Corre en GitHub: no hace falta ninguna compu prendida.
+name: Armar la página
+
+on:
+  push:
+    branches: [main]
+    paths: ['_armar/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: armar-pagina
+  cancel-in-progress: false
+
+jobs:
+  armar:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Sin cambiar los finales de línea
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - name: Armar con los mismos scripts de siempre
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & .\_armar\armar.ps1 -Src .\_armar\fuente -Out .
+          & .\_armar\rediseno.ps1 -Destino raiz
+
+      - name: Guardar y publicar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html img
+          if git diff --cached --quiet; then echo "La página ya estaba al día"; exit 0; fi
+          git commit -m "Página armada: $(git log -1 --format=%s)"
+          git pull --rebase -q
+          git push
+          gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true
