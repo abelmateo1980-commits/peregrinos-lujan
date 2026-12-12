@@ -56,7 +56,7 @@ if (-not $html.Contains('<a href="#historia">Nuestra historia</a>')) { throw 'No
 # 5. Páginas internas: qué partes muestra cada una (los enlaces viejos siguen andando)
 $pages = @'
   const PAGES=[
-    ['inicio','Inicio',['.hero-full','#bienvenida','#tarjetas','#proxima','#proposito','#invitacion']],
+    ['inicio','Inicio',['.hero-full','#bienvenida','#historia-destacada','#tarjetas','#proxima','#proposito','#invitacion']],
     ['historia','Nuestra historia',['#historia','#fotos']],
     ['camino','El camino',['.about','#camino','#maria']],
     ['tramos','Por tramos',['#tramos']],
