@@ -3166,6 +3166,9 @@ drawBase();
           <div class="f pl-full"><label for="a-par">Parroquia o comunidad</label><input id="a-par" name="parroquia" maxlength="100"></div>
           <p class="age-note minor" id="a-menor" hidden>Como sos menor de 18, un adulto responsable va a tener que firmar la autorización. El equipo te explica cómo.</p>
         </fieldset>
+        <fieldset><legend>Tu rol en la peregrinación <span class="req">*</span></legend>
+          <div class="f pl-full"><label for="a-rol">¿Cómo vas a participar?</label><select id="a-rol" name="rol" required><option value="">Elegí una opción</option><option>Peregrino</option><option>Coordinador</option><option>Sanidad</option><option>Vehículo de apoyo</option><option>Servidor</option><option>Sacerdote o religioso</option></select></div>
+        </fieldset>
         <fieldset><legend>Días que caminás <span class="req">*</span></legend>
           <div class="checks pl-full">
             <label class="chk"><input type="checkbox" name="dias" value="1" checked> Día 1 · Chacabuco → Rawson</label>
@@ -3820,10 +3823,10 @@ drawBase();
   f.addEventListener('submit', async (ev)=>{
     ev.preventDefault(); if(btn.disabled) return;
     const E = f.elements, d = {};
-    ['nombre','apellido','dni','nacimiento','celular','localidad','parroquia','emNombre','emVinculo','emTel','obraSocial','sangre','salud','talle','obs'].forEach(k=>{ d[k]=String(E[k].value||'').trim(); });
+    ['nombre','apellido','dni','nacimiento','celular','localidad','parroquia','emNombre','emVinculo','emTel','obraSocial','sangre','salud','talle','obs','rol'].forEach(k=>{ d[k]=String(E[k].value||'').trim(); });
     d.dias = [...f.querySelectorAll('input[name=dias]:checked')].map(x=>+x.value);
     d.vehiculo = E.vehiculo.checked; d.acepta = E.acepta.checked;
-    const req = [['nombre','Completá tu nombre.'],['apellido','Completá tu apellido.'],['dni','Completá tu DNI.'],['nacimiento','Completá tu fecha de nacimiento.'],['celular','Completá tu celular.'],['localidad','Completá tu localidad.'],['emNombre','Completá el nombre del contacto de emergencia.'],['emTel','Completá el teléfono del contacto de emergencia.']];
+    const req = [['nombre','Completá tu nombre.'],['apellido','Completá tu apellido.'],['dni','Completá tu DNI.'],['nacimiento','Completá tu fecha de nacimiento.'],['celular','Completá tu celular.'],['localidad','Completá tu localidad.'],['rol','Elegí tu rol en la peregrinación.'],['emNombre','Completá el nombre del contacto de emergencia.'],['emTel','Completá el teléfono del contacto de emergencia.']];
     for(const [k,t] of req){ if(!d[k]) return falla(t, E[k]); }
     if(!d.dias.length) return falla(MSG.dias);
     if(!d.acepta) return falla(MSG.acepta, E.acepta);
