@@ -70,6 +70,7 @@
   var DOWNLOADS={save:async function(o){var b=o.data instanceof Blob?o.data:new Blob([o.data],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=o.filename||'archivo';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return true}};
 
   var coord=null;function esCoord(){if(!coord)coord=window.lujanAuth.esCoordinador();return coord}
+  window.lujanInscribir=async function(d){var r=await fetch(URL_SB+'/rest/v1/rpc/inscripcion_web',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:d})});if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}var x=new Error(m||'red');x.code=m;throw x}return true};
   window.claude={use:async function(k){
     if(k==='db')return DB;
     if(k==='user')return{canEdit:esCoord};

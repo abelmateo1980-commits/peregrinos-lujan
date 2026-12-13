@@ -3082,7 +3082,7 @@ drawBase();
       <div class="sec-head">
         <div class="eyebrow">Inscripción</div>
         <h2>Requisitos para caminar</h2>
-        <p class="lead">La ficha de inscripción la completa un coordinador junto con cada peregrino. Para quedar confirmado hay que cumplir con todo lo siguiente.</p>
+        <p class="lead">Podés completar la ficha de inscripción vos mismo, <a href="#ficha">más abajo</a>, o con un coordinador. Para quedar confirmado hay que cumplir con todo lo siguiente.</p>
       </div>
       <ol class="req">
         <li><span class="n">1</span><div><b>Datos personales</b><span>Nombre y apellido, DNI, fecha de nacimiento, celular, localidad y parroquia o comunidad.</span></div></li>
@@ -3141,7 +3141,7 @@ drawBase();
     <div class="ficha-head">
       <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
         <div class="eyebrow">Ficha de inscripción</div>
-        <h2>Cargar peregrinos</h2>
+        <h2>Inscripción de peregrinos</h2>
         <p class="jac">Cada nombre que anotamos lo ponemos bajo el manto de la Virgen.</p>
       </div>
       <div id="coordTools" hidden><div class="tools">
@@ -3153,7 +3153,49 @@ drawBase();
       </button>
     </div></div>
     </div>
-    <div id="gate" class="notice"><b>Las fichas las completa un coordinador.</b> Para anotarte, acercate a la Parroquia Nuestra Señora de la Asunción o escribí a <a href="mailto:peregrinosalujan26@gmail.com">peregrinosalujan26@gmail.com</a>. Tus datos personales y de salud quedan reservados al equipo de coordinación.</div>
+    <div id="gate" class="notice pl-auto">
+      <p><b>Anotate vos mismo.</b> Completá la ficha y el equipo de coordinación se va a comunicar con vos para confirmar tu lugar. Si preferís, acercate a la Parroquia Nuestra Señora de la Asunción o escribí a <a href="mailto:peregrinosalujan26@gmail.com">peregrinosalujan26@gmail.com</a>. Tus datos personales y de salud solo los ve el equipo de coordinación.</p>
+      <form id="autoForm" novalidate autocomplete="on">
+        <fieldset><legend>Tus datos</legend>
+          <div class="f"><label for="a-nombre">Nombre <span class="req">*</span></label><input id="a-nombre" name="nombre" maxlength="60" autocomplete="given-name" required></div>
+          <div class="f"><label for="a-apellido">Apellido <span class="req">*</span></label><input id="a-apellido" name="apellido" maxlength="60" autocomplete="family-name" required></div>
+          <div class="f"><label for="a-dni">DNI <span class="req">*</span></label><input id="a-dni" name="dni" inputmode="numeric" maxlength="12" required></div>
+          <div class="f"><label for="a-nac">Fecha de nacimiento <span class="req">*</span></label><input id="a-nac" name="nacimiento" type="date" min="1920-01-01" required></div>
+          <div class="f"><label for="a-cel">Celular <span class="req">*</span></label><input id="a-cel" name="celular" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="2352 123456" required></div>
+          <div class="f"><label for="a-loc">Localidad <span class="req">*</span></label><input id="a-loc" name="localidad" maxlength="80" autocomplete="address-level2" required></div>
+          <div class="f pl-full"><label for="a-par">Parroquia o comunidad</label><input id="a-par" name="parroquia" maxlength="100"></div>
+          <p class="age-note minor" id="a-menor" hidden>Como sos menor de 18, un adulto responsable va a tener que firmar la autorización. El equipo te explica cómo.</p>
+        </fieldset>
+        <fieldset><legend>Días que caminás <span class="req">*</span></legend>
+          <div class="checks pl-full">
+            <label class="chk"><input type="checkbox" name="dias" value="1" checked> Día 1 · Chacabuco → Rawson</label>
+            <label class="chk"><input type="checkbox" name="dias" value="2" checked> Día 2 · Rawson → Gral. Rivas</label>
+            <label class="chk"><input type="checkbox" name="dias" value="3" checked> Día 3 · Gral. Rivas → Mercedes</label>
+            <label class="chk"><input type="checkbox" name="dias" value="4" checked> Día 4 · Mercedes → Luján</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Contacto de emergencia</legend>
+          <div class="f"><label for="a-emn">Nombre <span class="req">*</span></label><input id="a-emn" name="emNombre" maxlength="100" required><span class="hint">Alguien que no camine y pueda atender el teléfono esos días.</span></div>
+          <div class="f"><label for="a-emv">Vínculo</label><input id="a-emv" name="emVinculo" maxlength="40" placeholder="Madre, hermano, amiga…"></div>
+          <div class="f"><label for="a-emt">Teléfono <span class="req">*</span></label><input id="a-emt" name="emTel" type="tel" inputmode="tel" maxlength="20" required></div>
+        </fieldset>
+        <fieldset><legend>Salud (opcional)</legend>
+          <div class="f"><label for="a-os">Obra social o prepaga</label><input id="a-os" name="obraSocial" maxlength="80"></div>
+          <div class="f"><label for="a-sg">Grupo sanguíneo</label><select id="a-sg" name="sangre"><option value="">No sé</option><option>0+</option><option>0−</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option></select></div>
+          <div class="f pl-full"><label for="a-sal">Algo que el equipo deba saber</label><textarea id="a-sal" name="salud" maxlength="600" placeholder="Alergias, medicación, condiciones de salud…"></textarea><span class="hint">Es confidencial: solo lo ven coordinadores y sanidad. También podés contárselo en persona.</span></div>
+        </fieldset>
+        <fieldset><legend>Para organizarnos</legend>
+          <div class="f"><label for="a-tl">Talle de remera</label><select id="a-tl" name="talle"><option value="">Sin remera</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></div>
+          <div class="f"><span class="lbl">Vehículo</span><label class="chk"><input type="checkbox" name="vehiculo"> Necesito lugar en el vehículo</label></div>
+          <div class="f pl-full"><label for="a-obs">Comentarios</label><textarea id="a-obs" name="obs" maxlength="600"></textarea></div>
+        </fieldset>
+        <div class="pl-hp" aria-hidden="true"><label>No completar <input name="web" tabindex="-1" autocomplete="off"></label></div>
+        <label class="chk pl-acepta"><input type="checkbox" name="acepta" required> Acepto que el equipo de coordinación use estos datos solo para organizar la peregrinación. <span class="req">*</span></label>
+        <p class="err" id="autoErr" role="alert" hidden></p>
+        <button class="btn solid" type="submit" id="autoBtn">Enviar inscripción</button>
+      </form>
+      <div class="pl-ok" id="autoOk" hidden tabindex="-1" role="status"><b id="autoOkT"></b><span>Recibimos tu inscripción. El equipo de coordinación se va a comunicar con vos para confirmarla.</span><button class="btn" type="button" id="autoOtra">Anotar a otra persona</button></div>
+    </div>
     <div class="coord-area" id="coordArea" hidden>
       <span class="coord-badge">Vista de coordinadores · solo la ven los Editores de esta página</span>
       <div id="main" hidden style="display:flex;flex-direction:column;gap:18px">
@@ -3632,7 +3674,7 @@ drawBase();
       const e = edad(p.nacimiento), [ec,et] = estadoPill(p);
       const tr = el('tr'); tr.tabIndex=0; tr.setAttribute('aria-label','Editar a '+p.nombre+' '+p.apellido);
       tr.onclick = ()=>openForm(p); tr.onkeydown = (ev)=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openForm(p);} };
-      const c1 = el('td'); c1.append(el('div','name',(p.apellido||'')+', '+(p.nombre||'')), el('div','sub',[p.dni?'DNI '+p.dni:'',p.localidad].filter(Boolean).join(' · ')));
+      const c1 = el('td'); c1.append(el('div','name',(p.apellido||'')+', '+(p.nombre||'')), el('div','sub',[p.dni?'DNI '+p.dni:'',p.localidad].filter(Boolean).join(' · '))); if(p.origen==='web') c1.append(el('span','pill info','Por la web'));
       const c2 = el('td','mono', e===null?'—':String(e)); if(e!==null&&e<18) c2.append(el('div','sub','menor'));
       const c3 = el('td','mono', p.celular||'—');
       const c4 = el('td'); c4.append(dots(p));
@@ -3644,6 +3686,7 @@ drawBase();
       const card = el('button','card'); card.type='button'; card.onclick=()=>openForm(p);
       const top = el('div','top'); const l = el('div'); l.append(el('div','name',(p.apellido||'')+', '+(p.nombre||'')), el('div','sub',[e!==null?e+' años':'',p.celular].filter(Boolean).join(' · ')));
       l.querySelector('.name').style.fontWeight='700'; l.querySelector('.sub').style.cssText='font-size:.85rem;color:var(--muted)';
+      if(p.origen==='web') l.append(el('span','pill info','Por la web'));
       top.append(l, el('span','pill '+ec,et));
       card.append(top, dots(p), docPills(p)); cards.append(card);
     });
@@ -3701,7 +3744,7 @@ drawBase();
     $('formErr').hidden=true; saving=true; $('btnSave').disabled=true; $('btnSave').textContent='Guardando…';
     try{
       b.actualizado = Date.now();
-      if(editing){ const old = list.find(p=>p.id===editing)||{}; b.creado = old.creado||b.actualizado; await db.doc('peregrinos/'+editing).set(b); }
+      if(editing){ const old = list.find(p=>p.id===editing)||{}; b.creado = old.creado||b.actualizado; if(old.origen) b.origen = old.origen; if(old.consentimiento) b.consentimiento = old.consentimiento; await db.doc('peregrinos/'+editing).set(b); }
       else { b.creado = b.actualizado; await db.collection('peregrinos').add(b); }
       const n = b.nombre; const was = editing; closeForm(); toast(was ? 'Cambios guardados' : n+' quedó inscripto. ¡Que la Virgen lo acompañe!');
     }catch(err){
@@ -3761,6 +3804,43 @@ drawBase();
 })();
 </script>
 
+<script>
+(function(){
+  const f = document.getElementById('autoForm'); if(!f) return;
+  const $ = (id)=>document.getElementById(id), err = $('autoErr'), btn = $('autoBtn'), ok = $('autoOk');
+  const MSG = {acepta:'Para inscribirte tenés que aceptar el uso de tus datos.', nombre:'Completá nombre y apellido.', localidad:'Completá tu localidad.',
+    emergencia:'Completá el nombre del contacto de emergencia.', dni:'Revisá el DNI: tiene que tener entre 7 y 9 números.',
+    celular:'Revisá tu celular: escribilo con la característica, por ejemplo 2352 123456.', emtel:'Revisá el teléfono del contacto de emergencia.',
+    nacimiento:'Revisá la fecha de nacimiento.', dias:'Elegí al menos un día para caminar.', muchas:'Hay muchas inscripciones en este momento. Probá de nuevo en un rato.'};
+  f.elements.nacimiento.max = new Date().toISOString().slice(0,10);
+  function edad(s){ if(!s) return null; const n=new Date(s+'T12:00:00'), h=new Date(); let e=h.getFullYear()-n.getFullYear(); if(h.getMonth()<n.getMonth()||(h.getMonth()===n.getMonth()&&h.getDate()<n.getDate())) e--; return isNaN(e)?null:e; }
+  f.elements.nacimiento.addEventListener('input',()=>{ const e=edad(f.elements.nacimiento.value); $('a-menor').hidden = !(e!==null && e<18); });
+  f.addEventListener('input',(ev)=>{ if(ev.target.getAttribute) ev.target.setAttribute('aria-invalid','false'); err.hidden=true; });
+  function falla(t, campo){ err.textContent=t; err.hidden=false; if(campo){ campo.setAttribute('aria-invalid','true'); campo.focus(); } else err.scrollIntoView({block:'center'}); }
+  f.addEventListener('submit', async (ev)=>{
+    ev.preventDefault(); if(btn.disabled) return;
+    const E = f.elements, d = {};
+    ['nombre','apellido','dni','nacimiento','celular','localidad','parroquia','emNombre','emVinculo','emTel','obraSocial','sangre','salud','talle','obs'].forEach(k=>{ d[k]=String(E[k].value||'').trim(); });
+    d.dias = [...f.querySelectorAll('input[name=dias]:checked')].map(x=>+x.value);
+    d.vehiculo = E.vehiculo.checked; d.acepta = E.acepta.checked;
+    const req = [['nombre','Completá tu nombre.'],['apellido','Completá tu apellido.'],['dni','Completá tu DNI.'],['nacimiento','Completá tu fecha de nacimiento.'],['celular','Completá tu celular.'],['localidad','Completá tu localidad.'],['emNombre','Completá el nombre del contacto de emergencia.'],['emTel','Completá el teléfono del contacto de emergencia.']];
+    for(const [k,t] of req){ if(!d[k]) return falla(t, E[k]); }
+    if(!d.dias.length) return falla(MSG.dias);
+    if(!d.acepta) return falla(MSG.acepta, E.acepta);
+    if(E.web.value){ f.hidden=true; ok.hidden=false; return; }
+    btn.disabled=true; btn.textContent='Enviando…'; err.hidden=true;
+    try{
+      if(!window.lujanInscribir) throw new Error('red');
+      await window.lujanInscribir(d);
+      $('autoOkT').textContent = '¡Listo, '+d.nombre+'!';
+      f.hidden=true; ok.hidden=false; ok.focus();
+    }catch(e){
+      falla(MSG[e&&e.code] || 'No se pudo enviar. Revisá tu conexión y probá de nuevo.');
+    }finally{ btn.disabled=false; btn.textContent='Enviar inscripción'; }
+  });
+  $('autoOtra').addEventListener('click',()=>{ f.reset(); $('a-menor').hidden=true; ok.hidden=true; f.hidden=false; f.elements.nombre.focus(); });
+})();
+</script>
 <script>
 (function(){
   // Cuenta regresiva a la salida (hora de Argentina)
