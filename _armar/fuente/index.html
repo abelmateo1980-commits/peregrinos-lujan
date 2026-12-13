@@ -3023,13 +3023,12 @@ drawBase();
 }
 </script>
 
-<section id="testimonios" class="tst" aria-labelledby="tstT">
+<section id="testimonios" class="tst pl-cm-tst" aria-labelledby="tstT">
   <div class="wrap">
     <div class="tst-head">
       <div class="sec-head" style="margin-bottom:0">
         <div class="eyebrow">Testimonios</div>
         <h2 id="tstT">Lo que el camino dejó en el corazón</h2>
-        <p class="lead">Peregrinos que ya caminaron a Luján cuentan qué vivieron: el cansancio, la oración, el encuentro con María y con los hermanos.</p>
       </div>
       <button class="btn solid" type="button" id="tstAdd" hidden>Agregar testimonio</button>
     </div>
@@ -3037,8 +3036,12 @@ drawBase();
       <div class="tst-empty"><b>Esperamos tu testimonio</b><span>Si ya peregrinaste a Luján, contanos qué viviste. Lo compartimos acá, con tu permiso, para animar a otros a caminar.</span></div>
     </div>
     <div class="tst-invite">
-      <div><b>¿Caminaste a Luján?</b> Mandale tu testimonio a un coordinador: unas líneas, tu nombre, tu localidad y el año en que peregrinaste. Si querés, sumá una foto.</div>
-      <span class="tst-contact">Contacto: <a href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio">peregrinosalujan26@gmail.com</a></span>
+      <p><b>¿Caminaste a Luján?</b> Contanos qué viviste: unas líneas, tu nombre, tu localidad y el año en que peregrinaste. Si querés, sumá una foto. Lo publicamos después de revisarlo y con tu autorización.</p>
+      <a class="pl-cm-share" href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio">Compartir mi testimonio</a>
+    </div>
+    <div class="pl-cm-gracias">
+      <h3>Quienes nos recibieron en el camino</h3>
+      <p>Gracias a la comunidad de Mercedes y a las parroquias y capillas que nos abrieron sus puertas durante el recorrido.</p>
     </div>
   </div>
 </section>
@@ -3380,7 +3383,7 @@ drawBase();
       f.append(el('span','qm','“'),el('blockquote',null,t.texto));
       const cap=el('figcaption');
       if(t.foto){const im=el('img');im.src='/_blob/'+t.foto;im.alt='';im.loading='lazy';im.onerror=()=>im.remove();cap.append(im)}
-      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?('Peregrinó en '+t.anio):''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
+      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?String(t.anio):''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
       cap.append(who);f.append(cap);
       if(canEdit){const b=el('button','edit','Editar');b.type='button';b.onclick=()=>open(t);f.append(b)}
       g.appendChild(f);

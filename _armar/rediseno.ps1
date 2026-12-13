@@ -97,7 +97,7 @@ $html = $html.Insert($m.Index, (Leer 'modos.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="modos"'); $html = $html.Insert($m.Index, (Leer 'tramos.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="inscripcion"'); if (-not $m.Success) { throw 'No encontré Inscripción' }
 $html = $html.Insert($m.Index, (Leer 'participa.html'))
-$m = [regex]::Match($html, '<section[^>]*\bid="biblioteca"'); if (-not $m.Success) { throw 'No encontré Biblioteca' }
+$m = [regex]::Match($html, '<section[^>]*\bid="testimonios"'); if (-not $m.Success) { throw 'No encontré Testimonios' }
 $html = $html.Insert($m.Index, (Leer 'comunidad.html'))
 $i = $html.IndexOf('</main>'); if ($i -lt 0) { throw 'No encontré </main>' }
 $html = $html.Insert($i, (Leer 'intencion.html'))
