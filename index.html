@@ -4323,16 +4323,16 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
 .pl-hb-2{background:#fff;color:var(--band,#0d3a63)}
 .pl-hb-3{background:var(--band,#0d3a63);color:#fff;border:2px solid rgba(255,255,255,.7)}
 /* Pestañas de las secciones con varias partes */
-.pl-tabs{position:relative;z-index:1;background:var(--surface,#fff);border-bottom:1px solid var(--line)}
+.pl-tabs{position:relative;z-index:1;background:linear-gradient(180deg,var(--azul,#0f5592),#0d3a63);color:#fff;text-align:center}
 .pl-tabs[hidden]{display:none}
-.pl-tabs .pl-tw{max-width:1120px;margin:0 auto;padding:10px 20px 0}
-.pl-tabs .pl-tn{display:block;font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:var(--azul,#0f5592);margin-bottom:6px}
-.pl-tabs .pl-tl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.pl-tabs .pl-tw{max-width:1120px;margin:0 auto;padding:18px 20px 16px}
+.pl-tabs .pl-tn{display:block;font-family:var(--f-head);font-weight:600;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e8d36a;margin-bottom:12px}
+.pl-tabs .pl-tl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;justify-content:safe center}
 .pl-tabs .pl-tl::-webkit-scrollbar{display:none}
-.pl-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-bottom:3px solid transparent;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
-.pl-tabs a[aria-current="page"]{border-bottom-color:var(--gold-line);color:var(--azul,#0f5592);font-weight:800}
-.pl-tabs .pl-tnota{font-size:.92rem;color:var(--ink);background:var(--warn-soft,#fbefcf);margin:0 -20px;padding:8px 20px}
-.pl-tabs .pl-tnota a{display:inline;min-height:0;padding:0;border:0;color:var(--azul,#0f5592);font-weight:700;text-decoration:underline}
+.pl-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}.pl-tabs a:hover{background:rgba(255,255,255,.12)}
+.pl-tabs a[aria-current="page"]{background:#e8d36a;border-color:#e8d36a;color:#0d3a63;font-weight:700}
+.pl-tabs .pl-tnota{font-size:.95rem;font-style:italic;color:#fff;opacity:.9;background:none;max-width:620px;margin:14px auto 0;padding:0}
+.pl-tabs .pl-tnota a{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#fff;font-weight:600;text-decoration:underline}
 /* Menú: el elegido */
 .site-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 /* Menú en la compu: «Participá» alineado con el resto */
