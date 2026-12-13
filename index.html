@@ -123,6 +123,7 @@
 
   var coord=null;function esCoord(){if(!coord)coord=window.lujanAuth.esCoordinador();return coord}
   window.lujanInscribir=async function(d){var r=await fetch(URL_SB+'/rest/v1/rpc/inscripcion_web',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:d})});if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}var x=new Error(m||'red');x.code=m;throw x}return true};
+  window.lujanTestimonio=async function(d){var r=await fetch(URL_SB+'/rest/v1/rpc/testimonio_web',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:d})});if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}var x=new Error(m||'error');x.code=m;throw x}return true};
   window.claude={use:async function(k){
     if(k==='db')return DB;
     if(k==='user')return{canEdit:esCoord};
@@ -3374,8 +3375,22 @@ drawBase();
       <div class="tst-empty"><b>Esperamos tu testimonio</b><span>Si ya peregrinaste a Luján, contanos qué viviste. Lo compartimos acá, con tu permiso, para animar a otros a caminar.</span></div>
     </div>
     <div class="tst-invite">
-      <p><b>¿Caminaste a Luján?</b> Contanos qué viviste: unas líneas, tu nombre, tu localidad y el año en que peregrinaste. Si querés, sumá una foto. Lo publicamos después de revisarlo y con tu autorización.</p>
-      <a class="pl-cm-share" href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio">Compartir mi testimonio</a>
+      <p><b>¿Caminaste a Luján?</b> Dejá tu testimonio acá mismo: tu nombre, tu localidad y lo que viviste. Se guarda con la fecha de hoy y lo publicamos después de revisarlo.</p>
+      <button type="button" class="pl-cm-share" id="tsWebOpen" aria-expanded="false" aria-controls="tsWeb">Compartir mi testimonio</button>
+      <form class="ts-web" id="tsWeb" hidden novalidate autocomplete="on">
+        <div class="ts-web-row">
+          <label>Tu nombre <span class="req">*</span><input name="nombre" maxlength="80" autocomplete="name" placeholder="Ej.: María López" required></label>
+          <label>Tu localidad<input name="loc" maxlength="80" placeholder="Ej.: Chacabuco"></label>
+          <label>Año en que peregrinaste<select name="anio"><option value="">Elegí el año</option></select></label>
+        </div>
+        <label>Tu testimonio <span class="req">*</span><textarea name="texto" rows="6" maxlength="1500" placeholder="Contanos qué viviste en el camino…" required></textarea><small class="ts-web-cnt" id="tsWebCnt">0 / 1500</small></label>
+        <p class="ts-web-fecha" id="tsWebFecha"></p>
+        <input class="pl-hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ts-web-ok"><input type="checkbox" name="acepta"> Autorizo a publicar mi testimonio con mi nombre y mi localidad en este sitio.</label>
+        <p class="ts-web-err" id="tsWebErr" role="alert" hidden></p>
+        <div class="ts-web-btns"><button type="submit" class="ts-web-send" id="tsWebSend">Enviar testimonio</button><button type="button" class="ts-web-no" id="tsWebNo">Cancelar</button></div>
+      </form>
+      <div class="ts-web-gracias" id="tsWebGracias" role="status" hidden><b>¡Gracias por tu testimonio!</b><span>Lo recibimos. Lo vamos a publicar acá después de revisarlo.</span></div>
     </div>
     <div class="pl-cm-gracias">
       <h3>Quienes nos recibieron en el camino</h3>
@@ -3824,9 +3839,11 @@ drawBase();
       f.append(el('span','qm','“'),el('blockquote',null,t.texto));
       const cap=el('figcaption');
       if(t.foto){const im=el('img');im.src=(window.__BLOB||'/_blob/')+t.foto;im.alt='';im.loading='lazy';im.onerror=()=>im.remove();cap.append(im)}
-      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?String(t.anio):''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
+      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?'Peregrinó en '+t.anio:''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
+      const fd=t.fecha?new Date(t.fecha+'T12:00:00'):(t.creado?new Date(t.creado):null);if(fd&&!isNaN(fd))who.append(el('small','ts-fecha','Escrito el '+fd.toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})));
       cap.append(who);f.append(cap);
-      if(canEdit){const b=el('button','edit','Editar');b.type='button';b.onclick=()=>open(t);f.append(b)}
+      if(!t.autorizado){f.classList.add('ts-pend');f.prepend(el('span','ts-pend-tag','Pendiente de publicar · llegó por la web'))}
+      if(canEdit){const b=el('button','edit','Editar');b.type='button';b.onclick=()=>open(t);f.append(b);if(!t.autorizado){const p=el('button','edit ts-pub','Publicar');p.type='button';p.onclick=async()=>{p.disabled=true;p.textContent='Publicando…';try{const d=Object.assign({},t);delete d.id;d.autorizado=true;d.actualizado=Date.now();await db.doc('testimonios/'+t.id).set(d);toast('Testimonio publicado')}catch(e){p.disabled=false;p.textContent='Publicar';toast('No se pudo publicar')}};f.append(p)}}
       g.appendChild(f);
     });
   }
@@ -3854,7 +3871,7 @@ drawBase();
     try{
       let foto=old?old.foto||null:null;
       if(f){foto=(await assets.upload(f,{type:f.type})).id}
-      const doc={texto,nombre,loc:F.loc.value.trim(),anio,foto,autorizado:true,actualizado:Date.now()};
+      const doc=Object.assign({},old||{},{texto,nombre,loc:F.loc.value.trim(),anio,foto,autorizado:true,actualizado:Date.now()});delete doc.id;
       if(old){doc.creado=old.creado||doc.actualizado;await db.doc('testimonios/'+old.id).set(doc);if(f&&old.foto&&old.foto!==foto){try{await assets.delete(old.foto)}catch(e){}}}
       else{doc.creado=doc.actualizado;await db.collection('testimonios').add(doc)}
       close();toast(old?'Cambios guardados':'Testimonio publicado');
@@ -3870,9 +3887,34 @@ drawBase();
     const [d,u,a]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);
     db=d;assets=a;canEdit=!!(u&&a&&(await u.canEdit())===true);$('tstAdd').hidden=!canEdit;
     if(!db){render();return}
-    db.collection('testimonios').onSnapshot(s=>{list=s.docs.map(x=>Object.assign({id:x.id},x.data())).filter(x=>x.autorizado);render()},()=>{});
+    db.collection('testimonios').onSnapshot(s=>{list=s.docs.map(x=>Object.assign({id:x.id},x.data())).filter(x=>x.autorizado||canEdit);render()},()=>{});
   })();
   render();
+})();
+</script>
+<script>
+(function(){
+  const F=document.getElementById('tsWeb');if(!F)return;
+  const $=id=>document.getElementById(id),op=$('tsWebOpen'),er=$('tsWebErr'),cnt=$('tsWebCnt');
+  const y=new Date().getFullYear();for(let a=y;a>=1990;a--){const o=document.createElement('option');o.value=o.textContent=a;F.anio.appendChild(o)}
+  $('tsWebFecha').textContent='📅 Fecha: '+new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})+' (se guarda sola)';
+  const abrir=v=>{F.hidden=!v;op.hidden=v;op.setAttribute('aria-expanded',v);if(v){$('tsWebGracias').hidden=true;setTimeout(()=>F.nombre.focus(),30)}};
+  op.onclick=()=>abrir(true);$('tsWebNo').onclick=()=>abrir(false);
+  F.texto.addEventListener('input',()=>{cnt.textContent=F.texto.value.length+' / 1500'});
+  const msg={acepta:'Marcá la casilla para autorizar la publicación.',nombre:'Escribí tu nombre.',texto:'Contanos un poco más: al menos unas palabras.',largo:'El testimonio es muy largo: hasta 1500 letras.',muchas:'Recibimos muchos testimonios en este momento. Probá de nuevo en un rato.'};
+  const falla=(c,campo)=>{er.textContent=msg[c]||'No se pudo enviar. Revisá la conexión y probá de nuevo.';er.hidden=false;if(campo&&F[campo])F[campo].focus()};
+  F.addEventListener('submit',async e=>{
+    e.preventDefault();er.hidden=true;
+    const d={nombre:F.nombre.value.trim(),loc:F.loc.value.trim(),anio:F.anio.value,texto:F.texto.value.trim(),acepta:F.acepta.checked?'true':'',web:F.web.value};
+    if(d.nombre.length<2)return falla('nombre','nombre');
+    if(d.texto.length<10)return falla('texto','texto');
+    if(!d.acepta)return falla('acepta','acepta');
+    if(!window.lujanTestimonio)return falla('');
+    const b=$('tsWebSend');b.disabled=true;b.textContent='Enviando…';
+    try{await window.lujanTestimonio(d);F.reset();cnt.textContent='0 / 1500';F.hidden=true;op.hidden=false;op.setAttribute('aria-expanded','false');$('tsWebGracias').hidden=false}
+    catch(x){falla(x&&x.code)}
+    finally{b.disabled=false;b.textContent='Enviar testimonio'}
+  });
 })();
 </script>
 <script>
@@ -4585,7 +4627,35 @@ a.pl-card:hover,a.pl-card:focus-visible{border-color:var(--gold-line);transform:
 #testimonios .tst-invite p{color:#1b1d21!important;font-weight:600}
 #testimonios .tst-invite p b{color:#0a6b3d!important;font-weight:800;font-size:1.15rem;display:block;margin-bottom:4px}
 #testimonios .pl-cm-share{background:#957f0b!important;border-color:#957f0b!important;color:#fff!important;font-weight:800!important}
-#testimonios .pl-cm-share::before{content:"✉️ "}
+#testimonios .pl-cm-share{border:0;cursor:pointer;min-height:48px;padding:12px 24px;border-radius:999px;font-size:1rem}
+#testimonios .pl-cm-share::before{content:"✍️ "!important}
+#testimonios .pl-cm-share[hidden]{display:none!important}
+.ts-web{width:100%;text-align:left;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.ts-web[hidden]{display:none}
+.ts-web-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.ts-web label{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#0a6b3d;font-size:.95rem}
+.ts-web input:not([type=checkbox]),.ts-web select,.ts-web textarea{font:600 16px var(--f-body);color:#1b1d21;background:#fff;border:2px solid #9cc9ae;border-radius:10px;padding:10px 12px;min-height:46px;width:100%;box-sizing:border-box}
+.ts-web textarea{resize:vertical;line-height:1.5}
+.ts-web input:focus,.ts-web select:focus,.ts-web textarea:focus{outline:none;border-color:#0a6b3d;box-shadow:0 0 0 3px rgba(10,107,61,.18)}
+.ts-web .req{color:#a3302b}
+.ts-web-cnt{align-self:flex-end;font-weight:700;color:#4f5560}
+.ts-web-fecha{margin:0;font-weight:700;color:#1b1d21;background:#fff;border:1.5px dashed #0a6b3d;border-radius:10px;padding:8px 12px}
+.ts-web label.ts-web-ok{flex-direction:row;align-items:flex-start;gap:10px;color:#1b1d21;font-weight:700}
+.ts-web-ok input{width:22px;height:22px;flex:none;accent-color:#0a6b3d;margin-top:1px}
+.ts-web-err{margin:0;background:#f9e1df;border:2px solid #a3302b;color:#7a1f1b;font-weight:800;border-radius:10px;padding:10px 12px}
+.ts-web-btns{display:flex;flex-wrap:wrap;gap:10px}
+.ts-web-send{min-height:50px;padding:12px 26px;border:0;border-radius:999px;background:#0a6b3d;color:#fff;font:800 1rem var(--f-body);cursor:pointer}
+.ts-web-send[disabled]{opacity:.7;cursor:wait}
+.ts-web-no{min-height:50px;padding:12px 20px;border:2px solid #0a6b3d;border-radius:999px;background:#fff;color:#0a6b3d;font:800 1rem var(--f-body);cursor:pointer}
+.ts-web-gracias{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid #0a6b3d;border-radius:12px;padding:14px 16px;font-weight:600;color:#1b1d21}
+.ts-web-gracias[hidden]{display:none}
+.ts-web-gracias b{color:#0a6b3d;font-size:1.1rem}
+.ts-web-gracias b::before{content:"✅ "}
+#testimonios .quote-card .ts-fecha{display:block;margin-top:6px;font-weight:700;color:#4f5560;font-size:.85rem}
+#testimonios .quote-card .ts-fecha::before{content:"📅 "}
+#testimonios .quote-card.ts-pend{border-style:dashed!important;--tc:#b4500f;--ts:#fff4ea}
+.ts-pend-tag{display:inline-block;align-self:flex-start;background:#b4500f;color:#fff;font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+#testimonios .ts-pub{background:#0a6b3d!important;color:#fff!important;border-color:#0a6b3d!important}
 #testimonios .pl-cm-gracias p{color:#1b1d21!important;font-weight:600}
 /* Fotos: se ven al instante, colores por tramo, portadas con la foto clara */
 #fotos .fx-card.rv,#fotos .hist-ed.rv .hist-ed-h,#fotos .hist-ed.rv .p26-t,#fotos .hist-ed.rv .p26-map,#fotos .hist-ed.rv .p26-t .p26-ol li{opacity:1!important;transform:none!important;transition:none!important}
