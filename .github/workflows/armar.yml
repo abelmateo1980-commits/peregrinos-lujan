@@ -24,7 +24,10 @@ jobs:
       - name: Sin cambiar los finales de línea
         run: git config --global core.autocrlf false
 
+      # Siempre la última versión de main: si dos cambios llegan seguidos, el segundo no choca con el primero
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Armar con los mismos scripts de siempre
         shell: powershell
@@ -44,6 +47,6 @@ jobs:
           git add -A index.html img
           if git diff --cached --quiet; then echo "La página ya estaba al día"; exit 0; fi
           git commit -m "Página armada: $(git log -1 --format=%s)"
-          git pull --rebase -q
+          git pull --rebase -q -X theirs || { git rebase --abort; echo 'Otro armado ya publicó; reintento en la próxima corrida'; exit 1; }
           git push
           gh api -X POST "repos/$REPO/pages/builds" >/dev/null || true
