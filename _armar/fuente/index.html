@@ -3155,7 +3155,9 @@ drawBase();
     </div>
     <div id="gate" class="notice pl-auto">
       <p><b>Anotate vos mismo.</b> Completá la ficha y el equipo de coordinación se va a comunicar con vos para confirmar tu lugar. Si preferís, acercate a la Parroquia Nuestra Señora de la Asunción o escribí a <a href="mailto:peregrinosalujan26@gmail.com">peregrinosalujan26@gmail.com</a>. Tus datos personales y de salud solo los ve el equipo de coordinación.</p>
+      <ol class="pl-pasos"><li>Completás la ficha</li><li>El equipo la revisa</li><li>Te confirmamos tu lugar</li></ol>
       <form id="autoForm" novalidate autocomplete="on">
+        <div class="pl-prog" id="autoProg" aria-live="polite"><span id="autoProgT"></span><i><b></b></i></div>
         <fieldset><legend>Tus datos</legend>
           <div class="f"><label for="a-nombre">Nombre <span class="req">*</span></label><input id="a-nombre" name="nombre" maxlength="60" autocomplete="given-name" required></div>
           <div class="f"><label for="a-apellido">Apellido <span class="req">*</span></label><input id="a-apellido" name="apellido" maxlength="60" autocomplete="family-name" required></div>
@@ -3167,14 +3169,14 @@ drawBase();
           <p class="age-note minor" id="a-menor" hidden>Como sos menor de 18, un adulto responsable va a tener que firmar la autorización. El equipo te explica cómo.</p>
         </fieldset>
         <fieldset><legend>Tu rol en la peregrinación <span class="req">*</span></legend>
-          <div class="f pl-full"><label for="a-rol">¿Cómo vas a participar?</label><select id="a-rol" name="rol" required><option value="">Elegí una opción</option><option>Peregrino</option><option>Coordinador</option><option>Sanidad</option><option>Vehículo de apoyo</option><option>Servidor</option><option>Sacerdote o religioso</option></select></div>
+          <div class="pl-roles" role="radiogroup" aria-label="¿Cómo vas a participar?"><label class="pl-rol"><input type="radio" name="rol" value="Peregrino"><span aria-hidden="true">🚶</span>Peregrino</label><label class="pl-rol"><input type="radio" name="rol" value="Coordinador"><span aria-hidden="true">🧭</span>Coordinador</label><label class="pl-rol"><input type="radio" name="rol" value="Sanidad"><span aria-hidden="true">⛑️</span>Sanidad</label><label class="pl-rol"><input type="radio" name="rol" value="Vehículo de apoyo"><span aria-hidden="true">🚐</span>Vehículo de apoyo</label><label class="pl-rol"><input type="radio" name="rol" value="Servidor"><span aria-hidden="true">🤝</span>Servidor</label><label class="pl-rol"><input type="radio" name="rol" value="Sacerdote o religioso"><span aria-hidden="true">✝️</span>Sacerdote o religioso</label></div>
         </fieldset>
         <fieldset><legend>Días que caminás <span class="req">*</span></legend>
           <div class="checks pl-full">
-            <label class="chk"><input type="checkbox" name="dias" value="1" checked> Día 1 · Chacabuco → Rawson</label>
-            <label class="chk"><input type="checkbox" name="dias" value="2" checked> Día 2 · Rawson → Gral. Rivas</label>
-            <label class="chk"><input type="checkbox" name="dias" value="3" checked> Día 3 · Gral. Rivas → Mercedes</label>
-            <label class="chk"><input type="checkbox" name="dias" value="4" checked> Día 4 · Mercedes → Luján</label>
+            <label class="chk pl-dia"><input type="checkbox" name="dias" value="1" checked><span><b>Día 1</b>Chacabuco → Rawson</span><small>46 km</small></label>
+            <label class="chk pl-dia"><input type="checkbox" name="dias" value="2" checked><span><b>Día 2</b>Rawson → Gral. Rivas</span><small>29 km</small></label>
+            <label class="chk pl-dia"><input type="checkbox" name="dias" value="3" checked><span><b>Día 3</b>Gral. Rivas → Mercedes</span><small>33 km</small></label>
+            <label class="chk pl-dia"><input type="checkbox" name="dias" value="4" checked><span><b>Día 4</b>Mercedes → Luján</span><small>37 km</small></label>
           </div>
         </fieldset>
         <fieldset><legend>Contacto de emergencia</legend>
@@ -3182,16 +3184,20 @@ drawBase();
           <div class="f"><label for="a-emv">Vínculo</label><input id="a-emv" name="emVinculo" maxlength="40" placeholder="Madre, hermano, amiga…"></div>
           <div class="f"><label for="a-emt">Teléfono <span class="req">*</span></label><input id="a-emt" name="emTel" type="tel" inputmode="tel" maxlength="20" required></div>
         </fieldset>
-        <fieldset><legend>Salud (opcional)</legend>
+        <details class="pl-opc"><summary>Salud <small>opcional · confidencial</small></summary>
+        <fieldset><legend>Salud</legend>
           <div class="f"><label for="a-os">Obra social o prepaga</label><input id="a-os" name="obraSocial" maxlength="80"></div>
           <div class="f"><label for="a-sg">Grupo sanguíneo</label><select id="a-sg" name="sangre"><option value="">No sé</option><option>0+</option><option>0−</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option></select></div>
           <div class="f pl-full"><label for="a-sal">Algo que el equipo deba saber</label><textarea id="a-sal" name="salud" maxlength="600" placeholder="Alergias, medicación, condiciones de salud…"></textarea><span class="hint">Es confidencial: solo lo ven coordinadores y sanidad. También podés contárselo en persona.</span></div>
         </fieldset>
+        </details>
+        <details class="pl-opc"><summary>Remera, vehículo y comentarios <small>opcional</small></summary>
         <fieldset><legend>Para organizarnos</legend>
           <div class="f"><label for="a-tl">Talle de remera</label><select id="a-tl" name="talle"><option value="">Sin remera</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></div>
           <div class="f"><span class="lbl">Vehículo</span><label class="chk"><input type="checkbox" name="vehiculo"> Necesito lugar en el vehículo</label></div>
           <div class="f pl-full"><label for="a-obs">Comentarios</label><textarea id="a-obs" name="obs" maxlength="600"></textarea></div>
         </fieldset>
+        </details>
         <div class="pl-hp" aria-hidden="true"><label>No completar <input name="web" tabindex="-1" autocomplete="off"></label></div>
         <label class="chk pl-acepta"><input type="checkbox" name="acepta" required> Acepto que el equipo de coordinación use estos datos solo para organizar la peregrinación. <span class="req">*</span></label>
         <p class="err" id="autoErr" role="alert" hidden></p>
@@ -3819,7 +3825,16 @@ drawBase();
   function edad(s){ if(!s) return null; const n=new Date(s+'T12:00:00'), h=new Date(); let e=h.getFullYear()-n.getFullYear(); if(h.getMonth()<n.getMonth()||(h.getMonth()===n.getMonth()&&h.getDate()<n.getDate())) e--; return isNaN(e)?null:e; }
   f.elements.nacimiento.addEventListener('input',()=>{ const e=edad(f.elements.nacimiento.value); $('a-menor').hidden = !(e!==null && e<18); });
   f.addEventListener('input',(ev)=>{ if(ev.target.getAttribute) ev.target.setAttribute('aria-invalid','false'); err.hidden=true; });
-  function falla(t, campo){ err.textContent=t; err.hidden=false; if(campo){ campo.setAttribute('aria-invalid','true'); campo.focus(); } else err.scrollIntoView({block:'center'}); }
+  const prog = $('autoProg');
+  function progreso(){
+    const E=f.elements, req=['nombre','apellido','dni','nacimiento','celular','localidad','rol','emNombre','emTel'];
+    const n = req.filter(k=>String(E[k].value||'').trim()).length + (f.querySelector('input[name=dias]:checked')?1:0) + (E.acepta.checked?1:0), t = req.length+2, q = t-n;
+    if(E.rol.value) f.querySelectorAll('input[name=rol]').forEach(x=>x.removeAttribute('aria-invalid'));
+    prog.style.setProperty('--p', Math.round(n/t*100)+'%'); prog.classList.toggle('lleno', !q);
+    $('autoProgT').textContent = !q ? '✓ Todo listo para enviar' : (q===1 ? 'Falta 1 dato obligatorio' : 'Faltan '+q+' datos obligatorios');
+  }
+  f.addEventListener('input',progreso); f.addEventListener('change',progreso); progreso();
+  function falla(t, campo){ err.textContent=t; err.hidden=false; if(campo){ if(!campo.setAttribute) campo=campo[0]; campo.setAttribute('aria-invalid','true'); campo.focus(); } else err.scrollIntoView({block:'center'}); }
   f.addEventListener('submit', async (ev)=>{
     ev.preventDefault(); if(btn.disabled) return;
     const E = f.elements, d = {};
@@ -3841,7 +3856,7 @@ drawBase();
       falla(MSG[e&&e.code] || 'No se pudo enviar. Revisá tu conexión y probá de nuevo.');
     }finally{ btn.disabled=false; btn.textContent='Enviar inscripción'; }
   });
-  $('autoOtra').addEventListener('click',()=>{ f.reset(); $('a-menor').hidden=true; ok.hidden=true; f.hidden=false; f.elements.nombre.focus(); });
+  $('autoOtra').addEventListener('click',()=>{ f.reset(); $('a-menor').hidden=true; progreso(); ok.hidden=true; f.hidden=false; f.elements.nombre.focus(); });
 })();
 </script>
 <script>
