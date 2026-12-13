@@ -3045,8 +3045,22 @@ drawBase();
       <div class="tst-empty"><b>Esperamos tu testimonio</b><span>Si ya peregrinaste a Luján, contanos qué viviste. Lo compartimos acá, con tu permiso, para animar a otros a caminar.</span></div>
     </div>
     <div class="tst-invite">
-      <p><b>¿Caminaste a Luján?</b> Contanos qué viviste: unas líneas, tu nombre, tu localidad y el año en que peregrinaste. Si querés, sumá una foto. Lo publicamos después de revisarlo y con tu autorización.</p>
-      <a class="pl-cm-share" href="mailto:peregrinosalujan26@gmail.com?subject=Mi%20testimonio">Compartir mi testimonio</a>
+      <p><b>¿Caminaste a Luján?</b> Dejá tu testimonio acá mismo: tu nombre, tu localidad y lo que viviste. Se guarda con la fecha de hoy y lo publicamos después de revisarlo.</p>
+      <button type="button" class="pl-cm-share" id="tsWebOpen" aria-expanded="false" aria-controls="tsWeb">Compartir mi testimonio</button>
+      <form class="ts-web" id="tsWeb" hidden novalidate autocomplete="on">
+        <div class="ts-web-row">
+          <label>Tu nombre <span class="req">*</span><input name="nombre" maxlength="80" autocomplete="name" placeholder="Ej.: María López" required></label>
+          <label>Tu localidad<input name="loc" maxlength="80" placeholder="Ej.: Chacabuco"></label>
+          <label>Año en que peregrinaste<select name="anio"><option value="">Elegí el año</option></select></label>
+        </div>
+        <label>Tu testimonio <span class="req">*</span><textarea name="texto" rows="6" maxlength="1500" placeholder="Contanos qué viviste en el camino…" required></textarea><small class="ts-web-cnt" id="tsWebCnt">0 / 1500</small></label>
+        <p class="ts-web-fecha" id="tsWebFecha"></p>
+        <input class="pl-hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="ts-web-ok"><input type="checkbox" name="acepta"> Autorizo a publicar mi testimonio con mi nombre y mi localidad en este sitio.</label>
+        <p class="ts-web-err" id="tsWebErr" role="alert" hidden></p>
+        <div class="ts-web-btns"><button type="submit" class="ts-web-send" id="tsWebSend">Enviar testimonio</button><button type="button" class="ts-web-no" id="tsWebNo">Cancelar</button></div>
+      </form>
+      <div class="ts-web-gracias" id="tsWebGracias" role="status" hidden><b>¡Gracias por tu testimonio!</b><span>Lo recibimos. Lo vamos a publicar acá después de revisarlo.</span></div>
     </div>
     <div class="pl-cm-gracias">
       <h3>Quienes nos recibieron en el camino</h3>
@@ -3443,9 +3457,11 @@ drawBase();
       f.append(el('span','qm','“'),el('blockquote',null,t.texto));
       const cap=el('figcaption');
       if(t.foto){const im=el('img');im.src='/_blob/'+t.foto;im.alt='';im.loading='lazy';im.onerror=()=>im.remove();cap.append(im)}
-      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?String(t.anio):''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
+      const who=el('div');who.append(el('b',null,t.nombre));const meta=[t.loc,t.anio?'Peregrinó en '+t.anio:''].filter(Boolean).join(' · ');if(meta)who.append(el('span',null,meta));
+      const fd=t.fecha?new Date(t.fecha+'T12:00:00'):(t.creado?new Date(t.creado):null);if(fd&&!isNaN(fd))who.append(el('small','ts-fecha','Escrito el '+fd.toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})));
       cap.append(who);f.append(cap);
-      if(canEdit){const b=el('button','edit','Editar');b.type='button';b.onclick=()=>open(t);f.append(b)}
+      if(!t.autorizado){f.classList.add('ts-pend');f.prepend(el('span','ts-pend-tag','Pendiente de publicar · llegó por la web'))}
+      if(canEdit){const b=el('button','edit','Editar');b.type='button';b.onclick=()=>open(t);f.append(b);if(!t.autorizado){const p=el('button','edit ts-pub','Publicar');p.type='button';p.onclick=async()=>{p.disabled=true;p.textContent='Publicando…';try{const d=Object.assign({},t);delete d.id;d.autorizado=true;d.actualizado=Date.now();await db.doc('testimonios/'+t.id).set(d);toast('Testimonio publicado')}catch(e){p.disabled=false;p.textContent='Publicar';toast('No se pudo publicar')}};f.append(p)}}
       g.appendChild(f);
     });
   }
@@ -3473,7 +3489,7 @@ drawBase();
     try{
       let foto=old?old.foto||null:null;
       if(f){foto=(await assets.upload(f,{type:f.type})).id}
-      const doc={texto,nombre,loc:F.loc.value.trim(),anio,foto,autorizado:true,actualizado:Date.now()};
+      const doc=Object.assign({},old||{},{texto,nombre,loc:F.loc.value.trim(),anio,foto,autorizado:true,actualizado:Date.now()});delete doc.id;
       if(old){doc.creado=old.creado||doc.actualizado;await db.doc('testimonios/'+old.id).set(doc);if(f&&old.foto&&old.foto!==foto){try{await assets.delete(old.foto)}catch(e){}}}
       else{doc.creado=doc.actualizado;await db.collection('testimonios').add(doc)}
       close();toast(old?'Cambios guardados':'Testimonio publicado');
@@ -3489,9 +3505,34 @@ drawBase();
     const [d,u,a]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('assets')]);
     db=d;assets=a;canEdit=!!(u&&a&&(await u.canEdit())===true);$('tstAdd').hidden=!canEdit;
     if(!db){render();return}
-    db.collection('testimonios').onSnapshot(s=>{list=s.docs.map(x=>Object.assign({id:x.id},x.data())).filter(x=>x.autorizado);render()},()=>{});
+    db.collection('testimonios').onSnapshot(s=>{list=s.docs.map(x=>Object.assign({id:x.id},x.data())).filter(x=>x.autorizado||canEdit);render()},()=>{});
   })();
   render();
+})();
+</script>
+<script>
+(function(){
+  const F=document.getElementById('tsWeb');if(!F)return;
+  const $=id=>document.getElementById(id),op=$('tsWebOpen'),er=$('tsWebErr'),cnt=$('tsWebCnt');
+  const y=new Date().getFullYear();for(let a=y;a>=1990;a--){const o=document.createElement('option');o.value=o.textContent=a;F.anio.appendChild(o)}
+  $('tsWebFecha').textContent='📅 Fecha: '+new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})+' (se guarda sola)';
+  const abrir=v=>{F.hidden=!v;op.hidden=v;op.setAttribute('aria-expanded',v);if(v){$('tsWebGracias').hidden=true;setTimeout(()=>F.nombre.focus(),30)}};
+  op.onclick=()=>abrir(true);$('tsWebNo').onclick=()=>abrir(false);
+  F.texto.addEventListener('input',()=>{cnt.textContent=F.texto.value.length+' / 1500'});
+  const msg={acepta:'Marcá la casilla para autorizar la publicación.',nombre:'Escribí tu nombre.',texto:'Contanos un poco más: al menos unas palabras.',largo:'El testimonio es muy largo: hasta 1500 letras.',muchas:'Recibimos muchos testimonios en este momento. Probá de nuevo en un rato.'};
+  const falla=(c,campo)=>{er.textContent=msg[c]||'No se pudo enviar. Revisá la conexión y probá de nuevo.';er.hidden=false;if(campo&&F[campo])F[campo].focus()};
+  F.addEventListener('submit',async e=>{
+    e.preventDefault();er.hidden=true;
+    const d={nombre:F.nombre.value.trim(),loc:F.loc.value.trim(),anio:F.anio.value,texto:F.texto.value.trim(),acepta:F.acepta.checked?'true':'',web:F.web.value};
+    if(d.nombre.length<2)return falla('nombre','nombre');
+    if(d.texto.length<10)return falla('texto','texto');
+    if(!d.acepta)return falla('acepta','acepta');
+    if(!window.lujanTestimonio)return falla('');
+    const b=$('tsWebSend');b.disabled=true;b.textContent='Enviando…';
+    try{await window.lujanTestimonio(d);F.reset();cnt.textContent='0 / 1500';F.hidden=true;op.hidden=false;op.setAttribute('aria-expanded','false');$('tsWebGracias').hidden=false}
+    catch(x){falla(x&&x.code)}
+    finally{b.disabled=false;b.textContent='Enviar testimonio'}
+  });
 })();
 </script>
 <script>

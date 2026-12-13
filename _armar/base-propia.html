@@ -71,6 +71,7 @@
 
   var coord=null;function esCoord(){if(!coord)coord=window.lujanAuth.esCoordinador();return coord}
   window.lujanInscribir=async function(d){var r=await fetch(URL_SB+'/rest/v1/rpc/inscripcion_web',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:d})});if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}var x=new Error(m||'red');x.code=m;throw x}return true};
+  window.lujanTestimonio=async function(d){var r=await fetch(URL_SB+'/rest/v1/rpc/testimonio_web',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p:d})});if(!r.ok){var m='';try{m=(await r.json()).message||''}catch(e){}var x=new Error(m||'error');x.code=m;throw x}return true};
   window.claude={use:async function(k){
     if(k==='db')return DB;
     if(k==='user')return{canEdit:esCoord};
