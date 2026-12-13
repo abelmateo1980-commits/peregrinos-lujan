@@ -68,6 +68,7 @@ $pages = @'
     ['palabra','Palabra del día',['#palabra']],
     ['rosario','Santo Rosario',['#rosario']],
     ['biblioteca','Biblioteca',['#biblioteca']],
+    ['cancionero','Cancionero',['#cancionero']],
     ['comunidad','Comunidad',['#testimonios','#comunidad']],
     ['inscripcion','Participá',['#participa','#inscripcion','#ficha','#aporte']]
   ];
@@ -99,6 +100,8 @@ $m = [regex]::Match($html, '<section[^>]*\bid="inscripcion"'); if (-not $m.Succe
 $html = $html.Insert($m.Index, (Leer 'participa.html'))
 $m = [regex]::Match($html, '<section[^>]*\bid="testimonios"'); if (-not $m.Success) { throw 'No encontré Testimonios' }
 $html = $html.Insert($m.Index, (Leer 'comunidad.html'))
+$m = [regex]::Match($html, '<section[^>]*\bid="comunidad"'); if (-not $m.Success) { throw 'No encontré Comunidad' }
+$html = $html.Insert($m.Index, '<section class="pl-sec" id="cancionero" aria-label="Cancionero"><div class="wrap"></div></section>' + "`n")
 $i = $html.IndexOf('</main>'); if ($i -lt 0) { throw 'No encontré </main>' }
 $html = $html.Insert($i, (Leer 'intencion.html'))
 
