@@ -3203,7 +3203,7 @@ function renderGal(){
   if(L.length)CH.forEach((c,ci)=>{
   const chk=c[0],mine=G.filter(gr=>chOf(gr)===chk),nF=mine.reduce((s,gr)=>s+gr.items.length,0),start=FLAT.length;cnt[chk]=nF;
   const hd=document.createElement('div');hd.className='fx-chap'+(nF?' has':'');hd.dataset.ch=chk;hd.innerHTML='<span class="fx-chap-n">'+(ci+1)+'</span><div><h3></h3><p></p></div>';hd.querySelector('h3').textContent=c[1];hd.querySelector('p').textContent=c[2];
-  if(nF){CMS[chk]=start;hd.style.setProperty('--bg-img','url("'+(window.__BLOB||(window.__BLOB||'/_blob/'))+encodeURIComponent(String(mine[0].items[0].foto||''))+'")');const go=document.createElement('button');go.type='button';go.className='fx-chap-go';go.textContent='▶ Ver '+nF+(nF===1?' foto':' fotos');go.onclick=()=>openLb(start);hd.appendChild(go)}
+  if(nF){CMS[chk]=start;const PORT={p:'92baec203b10c66eec0f06b638b6bab9.jpg',l:'f63127f7f644649ce6b2bbb13a52358f.jpg'},todas=mine.flatMap(gr=>gr.items),tapa=todas.find(x=>x.foto===PORT[chk])||todas[0];hd.style.setProperty('--bg-img','url("'+(window.__BLOB||(window.__BLOB||'/_blob/'))+encodeURIComponent(String(tapa.foto||''))+'")');const go=document.createElement('button');go.type='button';go.className='fx-chap-go';go.textContent='▶ Ver '+nF+(nF===1?' foto':' fotos');go.onclick=()=>openLb(start);hd.appendChild(go)}
   g.appendChild(hd);
   if(!mine.length){const e=document.createElement('p');e.className='fx-chap-empty';e.dataset.ch=chk;e.textContent='Todavía no hay fotos de este tramo.';g.appendChild(e)}
   mine.forEach(gr=>{
