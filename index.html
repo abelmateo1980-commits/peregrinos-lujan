@@ -2855,7 +2855,7 @@ setTrack(approx());days();gmaps();list();
 .fx-btn[disabled]{opacity:.6;cursor:wait}
 .fx-ghost{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem var(--f-body);cursor:pointer}
 .fx-map{background:var(--tierra-soft);border-radius:12px;border:1px solid var(--line);overflow:hidden}
-.fx-map svg{display:block;width:100%;height:auto}
+.fx-map svg{display:block;width:100%;height:auto}.fx-map .pin path{filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}@media (max-width:760px){.fx-map{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}.fx-map svg{width:760px;max-width:none}.fx-map::after{content:"Deslizá para ver todo el camino →";display:block;position:sticky;left:0;width:100%;box-sizing:border-box;text-align:center;font-size:.85rem;font-weight:700;color:var(--ink);padding:4px 0 8px}}
 .fx-map.pick{box-shadow:0 0 0 3px var(--vial);cursor:crosshair}
 .fx-map .pin{cursor:pointer}
 .fx-map .pin:focus-visible path{stroke:var(--oro);stroke-width:4}
@@ -3006,7 +3006,7 @@ setTrack(approx());days();gmaps();list();
       <input type="file" id="fxFile" accept="image/*" multiple hidden>
       <span class="muted" style="font-size:.92rem;max-width:52ch">Solo coordinadores. La ubicación se lee de la foto. Si la foto no la trae, elegís el pueblo o tocás el mapa.</span>
     </div>
-    <div class="fx-map" id="fxMap"><svg id="fxSvg" viewBox="0 78 1000 152" role="img" aria-label="Mapa del camino de Chacabuco a Luján con las fotos cargadas"><g id="fxBase"></g><g id="fxPins"></g><g id="fxDraft"></g></svg></div>
+    <div class="fx-map" id="fxMap"><svg id="fxSvg" viewBox="0 66 1000 178" role="img" aria-label="Mapa del camino de Chacabuco a Luján con las fotos cargadas"><g id="fxBase"></g><g id="fxPins"></g><g id="fxDraft"></g></svg></div>
     <div class="fx-panel" id="fxPanel" hidden>
       <img id="fxPrev" alt="Vista previa de la foto que se va a subir">
       <div>
@@ -3041,7 +3041,9 @@ function drawBase(){
   pts.forEach((p,i)=>{
     const par=!!T[i][4],last=i===T.length-1;
     g.appendChild(el('circle',{cx:p[0],cy:p[1],r:par?5:7,fill:'var(--surface)',stroke:'var(--vial)','stroke-width':3}));
-    g.appendChild(el('text',{x:p[0],y:last?p[1]-15:par?(T[i][0]==='Franklin'?p[1]-13:p[1]+25):p[1]+29,'text-anchor':'middle','font-size':par?14:19,'font-weight':800,'font-family':'var(--f-road)',fill:'var(--ink)'},T[i][0]));
+    const nm=T[i][0],baja=/Rivas|San Jacinto|J.uregui/.test(nm),ext=i===0||last;
+    if(ext)g.appendChild(el('circle',{cx:p[0],cy:p[1],r:4,fill:'var(--vial)'}));
+    g.appendChild(el('text',{x:last?p[0]+13:p[0],y:last?p[1]+6:p[1]+(baja?48:27),'text-anchor':last?'start':'middle','font-size':par?13:17,'font-weight':800,'font-family':'var(--f-road)',fill:par?'var(--ink-soft,#4f5560)':'var(--ink)',stroke:'var(--tierra-soft)','stroke-width':5,'stroke-linejoin':'round','paint-order':'stroke'},nm));
   });
 }
 function pinPath(x,y,fill,dash){
@@ -3227,12 +3229,14 @@ function renderGal(){
         fig.appendChild(b);
       }
       grid.appendChild(fig);
-      const p=clampPt(f.lat,f.lng),pin=pinPath(p[0],p[1],'var(--bad)');
-      pin.setAttribute('class','pin');pin.setAttribute('tabindex','0');pin.setAttribute('role','button');pin.setAttribute('aria-label','Foto '+n+': '+nom(f.lugar));
-      pin.appendChild(el('text',{x:0,y:-15.5,'text-anchor':'middle','font-size':13,'font-weight':800,'font-family':'var(--f-road)',fill:'#fff'},String(n)));
+      if(j===0){
+      const NF=gr.items.length,p=clampPt(f.lat,f.lng),pin=pinPath(p[0],p[1],'var(--bad)');
+      pin.setAttribute('class','pin');pin.setAttribute('tabindex','0');pin.setAttribute('role','button');pin.setAttribute('aria-label','Ver '+(NF===1?'1 foto':NF+' fotos')+' de '+nom(f.lugar));
+      pin.appendChild(el('text',{x:0,y:-16,'text-anchor':'middle','font-size':NF>9?12:14,'font-weight':800,'font-family':'var(--f-body)',fill:'#fff'},String(NF)));
       const go=()=>openLb(idx);
       pin.addEventListener('click',go);pin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
       P.appendChild(pin);
+      }
     });
     sec.appendChild(grid);g.appendChild(sec);
   });
