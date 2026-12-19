@@ -1,4 +1,4 @@
-﻿# Arma la pagina propia a partir del index.html de la version de Claude.
+# Arma la pagina propia a partir del index.html de la version de Claude.
 # Uso: powershell -File _armar\armar.ps1 -Src <carpeta con el index.html bajado> [-Out <carpeta del repo>]
 param([Parameter(Mandatory=$true)][string]$Src, [string]$Out = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = 'Stop'
@@ -8,7 +8,6 @@ if ($html.Length -lt 100000 -or $html -notmatch 'Peregrinos a Luj') { throw 'El 
 
 $head = @'
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peregrinos a Luján">
@@ -16,6 +15,7 @@ $head = @'
 <meta name="application-name" content="Peregrinos a Luján">
 '@
 $html = [regex]::Replace($html, '<link rel="apple-touch-icon" href="data:image/png;base64,[^"]+">', '')
+$html = [regex]::Replace($html, '<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,[^"]+">', '')
 $tc = '<meta name="theme-color" content="#0f5592">'
 if (-not $html.Contains($tc)) { throw 'No encontre theme-color' }
 $base = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'base-propia.html'), $utf8)
